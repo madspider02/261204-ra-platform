@@ -1,57 +1,125 @@
-# 合理調整宣導討論平台 v5.3｜261204 工作坊連線修復版
+> **本套件已設定 API_URL**：`https://script.google.com/macros/s/AKfycbzMTfoe-0T7Ll7cCd56npXis9J_kYpslC5Vw37_Lyb1Hm7YVe95mOrrFx1Oa5CU6P-GaA/exec`。已驗證這是使用者提供並透過 ping 回傳 v6/clean-1 的部署網址。線上 GitHub 尚未更新。
 
-**網站：** https://madspider02.github.io/261204-ra-platform/
-**講師後台：** https://madspider02.github.io/261204-ra-platform/#admin
+# 合理調整・種子教師工作坊｜乾淨重設版（v6）
 
-**資料後台（保留使用者新網址）：**
-https://script.google.com/macros/s/AKfycbwDsv1i_KFLBrtaCZYHwF11384c-70xn4Ng7PJulv9PkfAHWAD1G5NNFV5OklL94_hhdQ/exec
+**使用原本的教師網址：** https://madspider02.github.io/261204-ra-platform/
 
-## 這次修了什麼？
+這份安裝包只有兩個程式檔：
 
-1. **移除啟動時等待 Apps Script 才顯示登入／後台的阻塞問題。** 即使 Apps Script 目前無法連線，教師姓名輸入框和 `#admin` 講師密碼框都會立即出現。
-2. 網頁頂部新增「後台連線狀態／重新檢查」。會分辨正常、版本不一致、缺少 `setup()`、講師密碼未設定、網路或公開權限問題，不再靜默忽略後台錯誤。
-3. **Code.gs 提供可直接開啟的安全健康檢查**，不會洩漏密碼或參與者回應；檢查 `?action=ping` 會回覆 `version:5, apiRevision:"5.3", openThrough, adminConfigured`。
-4. 保留原本 Google Apps Script 網址，仍使用 `RA5_` 開頭的八張工作表；不刪除既有資料。
-5. 將此新 GitHub 儲存庫的暱稱、草稿儲存鍵與舊的 `/ra-platform/` 分開，避免同一個 `github.io` 網域的不同工作坊混用瀏覽器本機草稿。以前已提交至 Google Sheets 的答案仍可使用原暱稱重新載入。
-6. 原有四個區塊、主責單位、四項原則、投票結果、問答和個人 PDF 功能不變。
+- `Code.gs`：這場活動唯一的 Apps Script，綁定在**全新 Google Sheets** 中；建立資料表、接收與提供回應，以及在 Sheets 提供講師進度選單。
+- `index.html`：GitHub Pages 的教師填答、共同結果、個人 PDF 預覽與列印。
 
-## 更新步驟（須更新兩端）
+**不需要 `RA5_Admin.gs`、獨立講師密碼、Apps Script 側邊欄、Cloudflare、舊版 `Code.gs` 或額外後台網頁。**
 
-**先備份**目前 GitHub `index.html`、Apps Script `Code.gs`，以及 Google Sheets。
+## 先做一件事：保留舊資料
 
-1. 打開你這個部署網址所對應的 **Google Apps Script 專案**，以新版 `Code.gs` 覆蓋原程式並儲存。重要：要更新**實際部署該 `/exec` 的專案**，不是不同的舊專案。
-2. 在 Apps Script 上方選 `setup` → **執行**。程式會檢查或新增 8 張 `RA5_` 表，不會刪除已提交的資料。若你使用獨立專案、非試算表綁定專案，請在指令碼屬性另外設定 `RA5_SHEET_ID`（Google Sheets URL `/d/` 後的試算表 ID）。
-3. 前往「專案設定（齒輪）→ 指令碼屬性」，確認 `RA5_ADMIN_PASSWORD` **確實存在而且至少 12 字**，這就是講師登入要輸入的密碼。請勿放進 GitHub，也不必告訴我。
-4. **部署 → 管理部署作業 → 鉛筆編輯**：執行身分選 **我**、存取權選 **所有人**，版本選 **新版本**，儲存並重新部署。不要只按「儲存程式」而忘記部署；若是更新同一個部署，`/exec` URL 通常不變。
-5. 打開以下健康檢查網址：
+先別刪除舊版 Apps Script、試算表或 GitHub 儲存庫。建議將舊試算表重新命名為「舊版備份｜請勿修改」，避免誤用。這一版將重新收件，**不會自動搬移舊資料**。
 
-   https://script.google.com/macros/s/AKfycbwDsv1i_KFLBrtaCZYHwF11384c-70xn4Ng7PJulv9PkfAHWAD1G5NNFV5OklL94_hhdQ/exec?action=ping
+## 從零開始（依序做，不要跳步）
 
-   **正常時**應看到大致如下的 JSON（`openThrough` 數字依開放進度不同）：
+### 1. 建立一份全新 Google Sheets
 
-   ```json
-   {"ok":true,"version":5,"apiRevision":"5.3","openThrough":1,"adminConfigured":true}
-   ```
+用具有權限的**同一個 Google 帳號**開啟 https://sheets.new ，建立新試算表，命名為「261204 合理調整種子教師工作坊｜正式資料」。先將這份表加入書籤，整場活動都只用它。**不要授予參與教師試算表的編輯權限。**
 
-6. 在 GitHub 儲存庫 `madspider02/261204-ra-platform` 的**發布來源根目錄**，以新版 `index.html` 覆蓋原檔並 Commit。確認 GitHub **Settings → Pages** 發布分支／資料夾正確；如果 Pages 使用 `main` 根目錄，請把 `index.html` 放在 `main` 根目錄。
-7. 用**無痕視窗**先開教師頁，輸入「測試老師」；再用另一個分頁開講師後台，以自訂講師密碼登入、按「開放區塊 2」。成功後，在教師端重新整理，確認第二區塊開放。請再提交一筆測試答案，確認 Google Sheets 有新資料。
+### 2. 新增這份表的唯一 Apps Script
 
-## 健康檢查錯誤如何解讀？
+在**新試算表**的「擴充功能 → Apps Script」，開啟系統預設的 `Code.gs`，全部選取後貼上此包的 `Code.gs`，儲存。
 
-| 看到的結果 | 可能原因與處理 |
+> 若「擴充功能 → Apps Script」連編輯器都無法打開，而且出現 `PERMISSION_DENIED`，先不要繼續新增專案或覆蓋其他檔案。請確認同一瀏覽器只登入這個表的擁有者帳號，或請 Google Workspace 管理員檢查 Apps Script 存取政策。這不是靠改 HTML 可以修復的錯誤。
+
+### 3. 執行一次 `setup()`
+
+在 Apps Script 上方函式選單選 `setup` →「執行」→依提示授權。回到 Google Sheets 重新整理，**應看到以下八張工作表**：
+
+1. `工作坊_參與者`
+2. `工作坊_區塊一`
+3. `工作坊_區塊二`
+4. `工作坊_區塊三`
+5. `工作坊_區塊四提問`
+6. `工作坊_區塊四回覆`
+7. `工作坊_寫入確認`
+8. `工作坊_設定`
+
+上方應出現選單 **「合理調整｜講師控制」**。其中「查看目前進度與參與人數」、「開放下一區塊」、「暫時關閉最後一區塊」就是你的講師後台。預設只有區塊一開放。**本版不用另外設定密碼或指令碼屬性**；`setup()` 會自動記下正確的試算表 ID。
+
+### 4. 部署網頁應用程式
+
+Apps Script 上方點「部署 → 新增部署作業 → 網頁應用程式」：
+
+- **執行身分**：我（部署者）
+- **誰可以存取**：所有人（可包含未登入 Google 的參與教師）
+- 部署後複製**這次新產生的** `/exec` 網址，不要用任何先前的 `/exec`。
+
+> 若你的機關帳號政策不允許選「所有人」，先停止公開部署；應找機關的 Google Workspace 管理員確認政策，不建議繞過機關資訊安全規範。
+
+### 5. 先完成「新後端測試」，再修改 GitHub
+
+無痕視窗直接開啟：
+
+```
+你剛複製的 /exec 網址?action=ping
+```
+
+成功應看見類似：
+
+```json
+{"ok":true,"version":6,"apiRevision":"clean-1","openThrough":1}
+```
+
+`openThrough` 日後隨講師開放進度變成 2、3、4。
+
+**重要停止條件：** 如果此時仍顯示 Google Drive「無法開啟這個檔案」、登入要求、403 或 `PERMISSION_DENIED`，**不要更新 GitHub**。代表新部署還不能公開運作，應先處理 Google 帳號/存取權/Workspace 管制。單純再複製 HTML、再新建部署，都不能保證解決。
+
+### 6. 只修改 `index.html` 一個地方
+
+打開本包的 `index.html`，搜尋下面一行：
+
+```js
+const API_URL='https://script.google.com/macros/s/AKfycbzMTfoe-0T7Ll7cCd56npXis9J_kYpslC5Vw37_Lyb1Hm7YVe95mOrrFx1Oa5CU6P-GaA/exec';
+```
+
+此檔案**已預先填入本次確認可用的 `/exec` 網址**，無須再編輯 `API_URL`。其他程式不用更改。
+
+接著前往 GitHub 儲存庫 `madspider02/261204-ra-platform`，**在原儲存庫的 Pages 發布目錄**上傳／覆蓋 `index.html`、提交變更。教師網址仍為：
+
+https://madspider02.github.io/261204-ra-platform/
+
+### 7. 上線前的 4 項驗收（建議用「測試老師A」）
+
+- [ ] 教師輸入暱稱「測試老師A」後能進入第一區；重新整理、輸入相同暱稱可以接續。
+- [ ] 第一區投票與回答送出後，**新** Google Sheets 的 `工作坊_區塊一` 確實增加一筆資料；教師可在「大家的想法」看到這筆回答。
+- [ ] 講師回到新 Sheets，選「合理調整｜講師控制 → 開放下一區塊」。教師重新整理後看見第二區；第三、四區仍不能提交。
+- [ ] 教師進入「彙整出我今天的回應」，能預覽自己的紀錄，透過列印對話框「另存為 PDF」保留檔案。
+
+完成驗收後，可直接繼續使用；測試老師的回應會留在新資料表，建議講師於正式活動前手動刪除**測試**回應列（僅限確定沒有正式資料的時候），或在共思討論中明確標註為測試。
+
+## 工作坊內容維持不變
+
+| 區塊 | 操作方式 |
 |---|---|
-| Google 登入畫面／無權存取／403 | Apps Script 發布權限不是「所有人」，或開錯部署網址；使用無痕視窗確認 |
-| `請從活動網頁操作` | 仍是舊版 `Code.gs`；部署新版 v5.3 後再測試 |
-| `version` 不為 5，或缺少 `apiRevision: "5.3"` | 前端與後端不同版本，請更新後端並**建立新部署版本** |
-| `ok:false`、提到 `setup()` 或找不到工作表 | 執行 `setup()`；確認 App Script 綁定正確 Google Sheet，必要時設定 `RA5_SHEET_ID` |
-| `adminConfigured:false` | 在指令碼屬性設定 `RA5_ADMIN_PASSWORD`（至少 12 字），不是寫在程式內 |
-| 健康檢查正常，但講師密碼錯誤 | 輸入的密碼與 `RA5_ADMIN_PASSWORD` 不一致；請在專案設定確認 |
-| 健康檢查正常，但提交遲遲沒有回條 | 查看 Apps Script「執行作業」與 `RA5_寫入確認`；可能有後台權限或寫入錯誤 |
+| 一、宣導重點 | 四個主題中擇一票選，填寫該主題的宣導內容 |
+| 二、學校運作 | 三階段選最有挑戰的一階段，回答「可能問題」及「需要資源」 |
+| 三、案例推演 | 阿哲／德德／小紜擇一；選主責單位、提出措施、逐項判斷目的性、相關性、可行性、比例性，再談爭議；可選填自己的討論案例 |
+| 四、常見問題 | 提出自己的問題、回覆其他老師的問題，並一起觀看公開回應 |
 
-> **注意**：這份修復版在本機完成語法、模擬登入、講師開放與離線畫面測試，但本環境無法直接連通你的即時 Google Apps Script 或 GitHub Pages，因此無法替你確認目前線上部署的存取權、密碼或 Sheets 狀態。以上健康檢查最能判別目前的真正卡點。
+第三區四原則選「符合」無須寫理由；選「尚待釐清」或「不符合」需提供理由。
 
-## 安全與資料提醒
+## 若需要臨時開放區塊
 
-- 所有參與者都以姓名／暱稱找回進度，相同稱呼就可能存取同一份回應；不是正式身分驗證。
-- 請避免在公開討論輸入學生姓名、病史、學校內部機密或其他可識別資訊。
-- 講師密碼只儲存在 Apps Script 指令碼屬性；**不要上傳至公開 GitHub**。
+講師可直接在新的 `工作坊_設定` 看見 `openThrough`：數字 `1`、`2`、`3`、`4` 代表已開放到哪一區。**優先使用上方「合理調整｜講師控制」選單操作**，它會檢查進度、確認後才寫入。資料表只供講師編輯。
+
+## 重要限制
+
+- 此網站使用**姓名或暱稱接續**，沒有個人驗證：知道別人使用的名稱，就可能查看或覆寫他的進度；請讓每位老師選不重複的稱呼，也不要輸入可識別學生資料或機敏內容。
+- 填答頁「大家的想法」會顯示回應及填答者使用的稱呼，請事先告知參與者；不應使用學生、家長或醫療敏感資訊。
+- Apps Script 必須能被參與者公開存取，GitHub Pages 才能進行跨網站資料讀取。前端採用 JSONP 讀取與 POST 送出，**儲存成功後要收到 Google Sheets 的寫入回條才會顯示成功**。
+- PDF 功能使用瀏覽器列印對話框「另存為 PDF」，不額外上傳個人回答至第三方轉檔服務。
+- 本包已做程式語法檢查及模擬測試；**沒有登入你的 Google 或 GitHub 帳號，也未更改線上資料**。實際成功仍需依步驟 5、7 測試。
+
+## 出錯時只需辨識這三種狀況
+
+| 錯誤 | 第一優先檢查 |
+|---|---|
+| Apps Script 編輯器出現 `PERMISSION_DENIED` | Google 帳號身分、Workspace 存取政策或編輯權限；先不要更新 GitHub |
+| 新 `/exec?action=ping` 無法顯示 JSON | 新部署的「所有人」權限、網址或 Google 的存取異常；先不要更新 GitHub |
+| `ping` 正常，但教師網站仍顯示連線失敗 | `index.html` 中 `API_URL` 是否為**同一個**新 `/exec`；GitHub Pages 是否已發布最新檔案 |

@@ -52,7 +52,7 @@
   #printSheet .personal-report .pr-footer{margin-top:17px}
 }
 
-/* v5.3：先顯示登入及講師後台、連線狀態可明確檢查 */
+/* 新工作坊：登入與連線診斷分開顯示 */
 .service-status{margin:12px auto 3px;max-width:1040px;padding:11px 15px;display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid #cde3d3;background:#f5fbf6;border-radius:10px;font-size:13px;line-height:1.65;color:#42694c}
 .service-status.error{background:#fff5ef;color:#894c32;border-color:#edd0c0}
 .service-status.warning{background:#fffae9;color:#785d24;border-color:#e7d69c}
@@ -62,7 +62,7 @@
 .service-retry:hover{background:#e5f3e7}
 @media(max-width:560px){.service-status{align-items:flex-start}.service-retry{margin-top:2px}}
 
-/* v5：淡綠工作坊視覺、分階段開放與講師後台 */
+/* 淡綠色：四區塊、講師試算表控制 */
 :root{--blue:#397d58;--dark:#204933;--muted:#607868;--line:#d9e8dc;--soft:#eff8f0}
 body{background:#f4f9f3;color:#294237}
 .hero{background:#e0f2e4}.hero:after{background:#c3e3cb}
@@ -84,7 +84,7 @@ body{background:#f4f9f3;color:#294237}
 </head>
 <body>
 <main class="wrap">
-  <header class="hero"><div class="eyebrow">合理調整 · 種子教師工作坊</div><h1>合理調整宣導討論平台</h1><p>從宣導重點、學校運作、案例推演到常見問題，分成四個區塊一起思考如何落實合理調整。</p></header>
+  <header class="hero"><div class="eyebrow">2026／12／04 · 合理調整種子教師工作坊</div><h1>合理調整宣導討論平台</h1><p>從宣導重點、學校運作、案例推演到常見問題，依講師開放的進度逐步討論；每位教師都能保留自己的回應。</p></header>
   <div id="serviceStatus" class="service-status checking" role="status" aria-live="polite">
     <span id="serviceStatusText">正在檢查 Google Sheets 後台連線……</span>
     <button type="button" id="retryService" class="service-retry">重新檢查</button>
@@ -100,17 +100,17 @@ body{background:#f4f9f3;color:#294237}
       </div>
     </div>
   </section>
-  <footer class="footer">合理調整宣導共思平台 · 共同交流 · 製作者：國教院黃彥融副研究員<br>開放式討論用，請勿填寫學生姓名、醫療資訊或可辨識個案的細節。 · <a href="#admin">講師後台</a></footer>
+  <footer class="footer">合理調整宣導共思平台 · 共同交流 · 製作者：國教院黃彥融副研究員<br>開放式討論用，請勿填寫學生姓名、醫療資訊或可辨識個案的細節。 · <a href="#admin">講師操作方式</a></footer>
 </main>
 <div id="printSheet" aria-hidden="true"></div>
 <div id="toast" class="toast hidden" role="status"></div>
 <script>
 'use strict';
-// 新部署的 Google Apps Script Web App /exec 網址（2026-11-30 更新）。
-const API_URL='https://script.google.com/macros/s/AKfycbwDsv1i_KFLBrtaCZYHwF11384c-70xn4Ng7PJulv9PkfAHWAD1G5NNFV5OklL94_hhdQ/exec';
-const STORE_KEY='ra_261204_platform_v5_nickname';
+// 部署新工作坊後，只在此處填入新產生的 /exec 網址。
+const API_URL='https://script.google.com/macros/s/AKfycbzMTfoe-0T7Ll7cCd56npXis9J_kYpslC5Vw37_Lyb1Hm7YVe95mOrrFx1Oa5CU6P-GaA/exec';
+const STORE_KEY='ra_261204_clean_nickname';
 // GitHub Pages 新位置： https://madspider02.github.io/261204-ra-platform/
-const EXPECTED_API_VERSION=5;
+const EXPECTED_API_VERSION=6;
 const TOPICS=['理論','流程','案例','申訴'];
 const ICONS=['⚖️','🔄','📖','💬'];
 const COLORS=['#63a783','#9abd76','#4b9b8c','#b2bd67'];
@@ -130,7 +130,7 @@ const PRINCIPLES=[
 ];
 const JUDGMENTS=['符合','尚待釐清','不符合'];
 const $=id=>document.getElementById(id);
-const STATE={name:'',profile:null,mine:null,openThrough:1,section:1,mode:'form',stage:'1',caseId:'azhe',discussionCase:'',introTopic:'',introContent:'',processDrafts:{},caseDrafts:{},filter:'全部',results:{},loading:false,resultBusy:false,timer:null,gateTimer:null,toastTimer:null,adminPassword:'',adminSnapshot:null,personalReport:null};
+const STATE={name:'',profile:null,mine:null,openThrough:1,section:1,mode:'form',stage:'1',caseId:'azhe',discussionCase:'',introTopic:'',introContent:'',processDrafts:{},caseDrafts:{},filter:'全部',results:{},loading:false,resultBusy:false,timer:null,gateTimer:null,toastTimer:null,personalReport:null};
 function E(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n}
 function append(parent,...children){children.forEach(ch=>parent.append(ch));return parent}
 function paragraph(text,cls){return E('p',cls||'',text)}
@@ -176,16 +176,15 @@ async function diagnoseBackend(){
  box.className='service-status checking';label.textContent='正在檢查 Google Sheets 後台連線……';btn.disabled=true;
  try{
    const r=await api({action:'ping'});
-   if(Number(r.version)!==EXPECTED_API_VERSION)throw new Error('Apps Script 回傳的版本不是 v5，請更新 Code.gs 並重新部署');
-   if(r.apiRevision!=='5.3')throw new Error('Apps Script 程式仍是舊版，請換成 v5.3 Code.gs 並重新部署');
+   if(Number(r.version)!==EXPECTED_API_VERSION)throw new Error('Apps Script 回傳版本不符，請檢查是否使用這次全新專案');
+   if(r.apiRevision!=='clean-1')throw new Error('Apps Script 不是這次重設的版本，請檢查是否使用新的部署網址');
    STATE.openThrough=Number(r.openThrough)||1;
-   if(r.adminConfigured===false){box.className='service-status warning';label.textContent='教師資料連線正常，但尚未設定講師密碼 RA5_ADMIN_PASSWORD（至少 12 字）。';}
-   else{box.className='service-status ready';label.textContent=`資料連線正常 · 後台 v5.3 · 已開放 ${STATE.openThrough}／4 區`;}
+   box.className='service-status ready';label.textContent=`Google Sheets 連線正常 · 已開放 ${STATE.openThrough}／4 區`; 
    if(STATE.section!==6&&STATE.profile)renderNav();
    return true;
  }catch(e){
    box.className='service-status error';
-   label.textContent=`後台連線異常：${e.message}。請確認 Apps Script 使用最新版 Code.gs、已執行 setup()、已設講師密碼，部署的存取權為「所有人」。`;
+   label.textContent=`後台連線異常：${e.message}。請檢查是否已使用新專案執行 setup()，並把新 /exec 網址填入 index.html；部署存取權必須是「所有人」。`;
    return false;
  }finally{btn.disabled=false}
 }
@@ -193,7 +192,7 @@ $('retryService').onclick=()=>diagnoseBackend();
 function storageGet(){try{return localStorage.getItem(STORE_KEY)||''}catch(_){return ''}}
 function storageSet(name){try{localStorage.setItem(STORE_KEY,name)}catch(_){}}
 function storageClear(){try{localStorage.removeItem(STORE_KEY)}catch(_){}}
-function draftKey(){return 'ra_261204_v5_drafts_'+STATE.name.trim().toLocaleLowerCase('en-US')}
+function draftKey(){return 'ra_261204_clean_drafts_'+STATE.name.trim().toLocaleLowerCase('en-US')}
 function saveDrafts(){try{localStorage.setItem(draftKey(),JSON.stringify({introTopic:STATE.introTopic,introContent:STATE.introContent,processDrafts:STATE.processDrafts,caseDrafts:STATE.caseDrafts,discussionCase:STATE.discussionCase}))}catch(_){}}
 function readDrafts(){try{const x=JSON.parse(localStorage.getItem(draftKey())||'{}');if(x&&typeof x==='object'){STATE.introTopic=x.introTopic||'';STATE.introContent=x.introContent||'';STATE.processDrafts=x.processDrafts||{};STATE.caseDrafts=x.caseDrafts||{};STATE.discussionCase=x.discussionCase||''}}catch(_){}}
 function applyMine(){const m=STATE.mine||{};
@@ -209,7 +208,7 @@ function setView(section,mode){
  location.hash='s'+section+(mode==='results'?'-results':'');
 }
 function decodeHash(){if(location.hash==='#admin')return {section:6,mode:'form'};if(location.hash==='#summary')return {section:5,mode:'form'};const m=location.hash.match(/^#s([1-4])(-results)?$/);return m?{section:Number(m[1]),mode:m[2]?'results':'form'}:{section:1,mode:'form'}}
-function navFromHash(){const x=decodeHash();if(STATE.section===6&&x.section!==6){STATE.adminPassword='';STATE.adminSnapshot=null}STATE.section=x.section;STATE.mode=x.mode;render();if(x.section===5)loadPersonalSummary();else if(x.section<=4&&isOpen(x.section)&&(x.mode==='results'||x.section===4))loadResults()}
+function navFromHash(){const x=decodeHash();STATE.section=x.section;STATE.mode=x.mode;render();if(x.section===5)loadPersonalSummary();else if(x.section<=4&&isOpen(x.section)&&(x.mode==='results'||x.section===4))loadResults()}
 function renderWelcome(){
  $('app').classList.add('hidden');$('welcome').classList.remove('hidden');const root=$('welcome');root.replaceChildren();
  const card=E('div','panel');append(card,E('h2','', '加入或繼續工作坊'),paragraph('只要輸入上次使用的姓名或暱稱，就能在這裡接續已儲存的填答；首次使用則會自動建立進度。','intro'));
@@ -234,7 +233,7 @@ async function enterWithName(name){
  STATE.introTopic='';STATE.introContent='';STATE.processDrafts={};STATE.caseDrafts={};STATE.discussionCase='';
  readDrafts();applyMine();storageSet(canonical);
  $('welcome').classList.add('hidden');$('app').classList.remove('hidden');
- if(STATE.section===6||STATE.section>STATE.openThrough)location.hash='s1';
+ if(STATE.section>STATE.openThrough&&STATE.section<=4)location.hash='s1';
  navFromHash();return joined.existing;
 }
 function renderNav(){
@@ -251,13 +250,13 @@ function renderNav(){
  const ex=button('▤  彙整出我今天的回應',()=>{if(!STATE.name){showToast('請先輸入姓名或暱稱');return}location.hash='summary'},'nav-export'+(STATE.section===5?' active':''));el.append(ex);
 }
 function render(){
- if(STATE.section===6){$('welcome').classList.add('hidden');$('app').classList.remove('hidden');$('userName').textContent='講師後台';$('exportMyPdf').classList.add('hidden');$('switchUser').classList.add('hidden');renderNav();$('resultArea').classList.add('hidden');const root=$('workArea');root.replaceChildren();renderAdmin(root);return}
+ if(STATE.section===6){$('welcome').classList.add('hidden');$('app').classList.remove('hidden');$('userName').textContent='講師控制';$('exportMyPdf').classList.add('hidden');$('switchUser').classList.add('hidden');renderNav();$('resultArea').classList.add('hidden');const root=$('workArea');root.replaceChildren();renderAdmin(root);return}
  if(!STATE.name&&!STATE.profile&&STATE.mode==='form'){renderWelcome();return}
  $('welcome').classList.add('hidden');$('app').classList.remove('hidden');$('userName').textContent=STATE.profile?STATE.profile.name:'訪客瀏覽';$('exportMyPdf').classList.toggle('hidden',!STATE.name);$('switchUser').classList.toggle('hidden',!STATE.name);
  renderNav();const area=$('workArea');area.replaceChildren();
  if(STATE.section===5){$('resultArea').classList.add('hidden');renderSummaryShell(area);return}
  if(!isOpen(STATE.section)){
-  $('resultArea').classList.add('hidden');append(area,E('h2','',`區塊 ${STATE.section}｜尚未開放`),E('div','gate','請等待講師在後台開放這個區塊。先前已送出的回答會保留；開放後就能繼續填寫。'),actions(button('返回已開放的區塊',()=>setView(STATE.openThrough,'form'),'action secondary')));return;
+  $('resultArea').classList.add('hidden');append(area,E('h2','',`區塊 ${STATE.section}｜尚未開放`),E('div','gate','請等待講師在 Google Sheets 開放這個區塊。先前已送出的回答會保留；開放後就能繼續填寫。'),actions(button('返回已開放的區塊',()=>setView(STATE.openThrough,'form'),'action secondary')));return;
  }
  const heading=E('div','section-top'),info=E('div');append(info,E('h2','',`區塊 ${STATE.section}｜${BLOCKS[STATE.section-1][0]}`),paragraph(BLOCKS[STATE.section-1][1],'intro'));heading.append(info);
  const seg=E('div','seg'),formBtn=button('我的填答',()=>setView(STATE.section,'form'),''),resultBtn=button('大家的想法',()=>setView(STATE.section,'results'),'');formBtn.className=STATE.mode==='form'?'active':'';resultBtn.className=STATE.mode==='results'?'active':'';append(seg,formBtn,resultBtn);heading.append(seg);area.append(heading);
@@ -461,7 +460,7 @@ function reportLine(root,label,value){
 function reportCard(root,title){const card=E('section','pr-card');card.append(E('h3','',title));root.append(card);return card}
 function makePersonalReport(m){
   const root=E('article','personal-report');const now=taipeiDate();
-  const cover=E('div','pr-hero');append(cover,E('div','pr-kicker','合理調整 · 種子教師工作坊'),E('h1','', '我的工作坊回應彙整'));
+  const cover=E('div','pr-hero');append(cover,E('div','pr-kicker','2026／12／04 · 合理調整種子教師工作坊'),E('h1','', '我的工作坊回應彙整'));
   const meta=E('div','pr-meta');append(meta,E('span','',`參與者：${m.profile?.name||'匿名老師'}`),E('span','',`彙整日期：${now.label}`));cover.append(meta);root.append(cover);
   root.append(E('p','pr-note','本文件僅彙整這位參與者在四個區塊已成功儲存的個人回應；尚未開放或未完成的項目會另外標示。除回覆問題的原提問文字外，不包含其他教師的回應，亦不包含未送出的本機草稿。'));
   root.append(E('h2','', '區塊一｜合理調整宣導重點'));
@@ -562,38 +561,17 @@ async function checkOpenThrough(){
  }catch(_){}
 }
 function renderAdmin(root){
- root.append(E('h2','', '講師後台｜工作坊進度控制'));
- root.append(paragraph('按活動進行順序，統一開放四個討論區塊。已經開放的先前區塊仍可返回修改；控制權限在 Google Apps Script 後台檢查。','intro'));
- if(!STATE.adminPassword){
-   const label=E('label','field-label','講師密碼');label.htmlFor='adminPassword';
-   const input=E('input');input.type='password';input.id='adminPassword';input.placeholder='輸入在 Apps Script 指令碼屬性設定的密碼';input.autocomplete='current-password';
-   const status=E('p','status');const login=button('進入講師後台',async()=>{
-     if(!input.value.trim()){status.textContent='請輸入講師密碼。';status.classList.add('error');return}
-     login.disabled=true;status.textContent='正在驗證……';status.classList.remove('error');
-     try{const res=await apiWrite({action:'adminStatus',password:input.value});STATE.adminPassword=input.value;STATE.adminSnapshot=res.data;STATE.openThrough=Number(res.data?.openThrough)||STATE.openThrough;renderNav();renderAdminFresh()}
-     catch(e){status.textContent='無法登入講師後台：'+e.message+'。請確認 Apps Script 指令碼屬性的 RA5_ADMIN_PASSWORD，以及部署存取權。';status.classList.add('error')}
-     finally{login.disabled=false}
-   });
-   input.addEventListener('keydown',e=>{if(e.key==='Enter')login.click()});
-   append(root,label,input,actions(login),status,note('密碼僅送往你自己的 Apps Script，並不寫入 GitHub 程式碼。使用完請按登出。'));return;
- }
- const data=STATE.adminSnapshot;
- if(!data){root.append(note('正在讀取後台資料……'));return}
- root.append(E('p','admin-status',`目前已開放區塊 1～${data.openThrough}（共 4 區）`));
- const grid=E('div','admin-grid');BLOCKS.forEach((b,i)=>{
-  const n=i+1,card=E('div','admin-card'+(n===data.openThrough?' current':''));append(card,E('div','admin-number',String(n).padStart(2,'0')),E('strong','',b[0]),E('div','',n<=data.openThrough?'已開放':'等待開放'),E('div','note',`${(data.counts||[])[i]||0} 位／筆已提交`));grid.append(card)
- });root.append(grid);
- root.append(E('p','note',`目前共 ${data.totalPeople||0} 位參與者、${data.replies||0} 則公開回覆。開放下一區後，全體教師重新整理或等待網頁自動更新即可進入。`));
- const msg=E('p','status'),bar=E('div','actions');
- if(data.openThrough<4){const next=data.openThrough+1;const go=button(`開放區塊 ${next}｜${BLOCKS[next-1][0]}`,()=>adminMove('adminAdvance',go,msg));bar.append(go)}
- if(data.openThrough>1){const back=button('暫時關閉最後開放的區塊',()=>{if(confirm('確定暫時關閉區塊 '+data.openThrough+' 嗎？既有回答不會刪除。'))adminMove('adminRewind',back,msg)},'action outline');bar.append(back)}
- bar.append(button('重新整理統計',()=>adminRefresh(msg),'action secondary'),button('登出後台',()=>{STATE.adminPassword='';STATE.adminSnapshot=null;renderAdminFresh()},'action outline'));
- append(root,bar,msg);
- root.append(E('div','name-warning','此後台為「全體統一開放」，不是逐一審核個別教師。若某區塊暫時關閉，已送出的回答會保留，但參與者不能再提交或查看該區塊的公開結果。'));
+  root.append(E('h2','','講師操作方式｜在私人 Google Sheets 控制'));
+  root.append(paragraph('這次不需另外登入網站後台，也不需設定講師密碼。請以擁有試算表編輯權限的帳號，開啟這場工作坊的 Google Sheets。','intro'));
+  const n=E('div','gate');
+  append(n,E('h3','','講師只需要三個步驟'),
+    paragraph('① 開啟此活動專用的 Google Sheets（不要公開分享編輯權限）。'),
+    paragraph('② 點選上方「合理調整｜講師控制」→「開放下一區塊」。'),
+    paragraph('③ 通知現場老師重新整理網站，即可進入下一區。'));
+  root.append(n);
+  root.append(note('講師也可在 Google Sheets「工作坊_設定」中查看 openThrough 數值：1、2、3、4。工作坊開放只由試算表的講師選單控制，無須 GitHub 講師密碼。'));
+  root.append(actions(button('返回教師填答',()=>{location.hash='s1'},'action secondary')));
 }
-function renderAdminFresh(){const root=$('workArea');root.replaceChildren();renderAdmin(root)}
-async function adminRefresh(status){try{const res=await apiWrite({action:'adminStatus',password:STATE.adminPassword});STATE.adminSnapshot=res.data;STATE.openThrough=Number(res.data.openThrough);renderNav();renderAdminFresh()}catch(e){status.textContent=e.message;status.classList.add('error')}}
-async function adminMove(action,btn,status){btn.disabled=true;status.textContent='正在調整開放狀態……';try{const result=await apiWrite({action,password:STATE.adminPassword,expected:STATE.adminSnapshot.openThrough});STATE.adminSnapshot=result.data;STATE.openThrough=Number(result.data.openThrough);renderNav();renderAdminFresh();showToast(result.message)}catch(e){status.textContent=e.message;status.classList.add('error')}finally{btn.disabled=false}}
 (async()=>{
  startPolling();
  const requested=decodeHash();STATE.section=requested.section;STATE.mode=requested.mode;
