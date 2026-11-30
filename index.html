@@ -52,6 +52,16 @@
   #printSheet .personal-report .pr-footer{margin-top:17px}
 }
 
+/* v5.3：先顯示登入及講師後台、連線狀態可明確檢查 */
+.service-status{margin:12px auto 3px;max-width:1040px;padding:11px 15px;display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid #cde3d3;background:#f5fbf6;border-radius:10px;font-size:13px;line-height:1.65;color:#42694c}
+.service-status.error{background:#fff5ef;color:#894c32;border-color:#edd0c0}
+.service-status.warning{background:#fffae9;color:#785d24;border-color:#e7d69c}
+.service-status.checking{background:#f3f7f3;color:#617a66}
+.service-status.ready{background:#edf8ef;color:#2c7244}
+.service-retry{border:1px solid #97c5a3;border-radius:8px;color:#2e704b;background:white;padding:5px 10px;flex:none;cursor:pointer;font-weight:650}
+.service-retry:hover{background:#e5f3e7}
+@media(max-width:560px){.service-status{align-items:flex-start}.service-retry{margin-top:2px}}
+
 /* v5：淡綠工作坊視覺、分階段開放與講師後台 */
 :root{--blue:#397d58;--dark:#204933;--muted:#607868;--line:#d9e8dc;--soft:#eff8f0}
 body{background:#f4f9f3;color:#294237}
@@ -75,6 +85,10 @@ body{background:#f4f9f3;color:#294237}
 <body>
 <main class="wrap">
   <header class="hero"><div class="eyebrow">合理調整 · 種子教師工作坊</div><h1>合理調整宣導討論平台</h1><p>從宣導重點、學校運作、案例推演到常見問題，分成四個區塊一起思考如何落實合理調整。</p></header>
+  <div id="serviceStatus" class="service-status checking" role="status" aria-live="polite">
+    <span id="serviceStatusText">正在檢查 Google Sheets 後台連線……</span>
+    <button type="button" id="retryService" class="service-retry">重新檢查</button>
+  </div>
   <section id="welcome" class="welcome hidden"></section>
   <section id="app" class="hidden">
     <div class="identity"><div><strong id="userName"></strong> <span class="id-help"> · 以姓名／暱稱保留進度</span></div><div class="actions"><button class="action secondary small" id="exportMyPdf">彙整出我今天的回應</button><button class="action outline small" id="switchUser">切換參與者</button></div></div>
@@ -94,7 +108,9 @@ body{background:#f4f9f3;color:#294237}
 'use strict';
 // 新部署的 Google Apps Script Web App /exec 網址（2026-11-30 更新）。
 const API_URL='https://script.google.com/macros/s/AKfycbwDsv1i_KFLBrtaCZYHwF11384c-70xn4Ng7PJulv9PkfAHWAD1G5NNFV5OklL94_hhdQ/exec';
-const STORE_KEY='ra_platform_v5_nickname';
+const STORE_KEY='ra_261204_platform_v5_nickname';
+// GitHub Pages 新位置： https://madspider02.github.io/261204-ra-platform/
+const EXPECTED_API_VERSION=5;
 const TOPICS=['理論','流程','案例','申訴'];
 const ICONS=['⚖️','🔄','📖','💬'];
 const COLORS=['#63a783','#9abd76','#4b9b8c','#b2bd67'];
@@ -155,10 +171,29 @@ async function apiWrite(params){
   }
   throw new Error('尚未收到後台確認。請先到「大家的想法」查看是否已寫入，避免重複提交。');
 }
+async function diagnoseBackend(){
+ const box=$('serviceStatus'),label=$('serviceStatusText'),btn=$('retryService');
+ box.className='service-status checking';label.textContent='正在檢查 Google Sheets 後台連線……';btn.disabled=true;
+ try{
+   const r=await api({action:'ping'});
+   if(Number(r.version)!==EXPECTED_API_VERSION)throw new Error('Apps Script 回傳的版本不是 v5，請更新 Code.gs 並重新部署');
+   if(r.apiRevision!=='5.3')throw new Error('Apps Script 程式仍是舊版，請換成 v5.3 Code.gs 並重新部署');
+   STATE.openThrough=Number(r.openThrough)||1;
+   if(r.adminConfigured===false){box.className='service-status warning';label.textContent='教師資料連線正常，但尚未設定講師密碼 RA5_ADMIN_PASSWORD（至少 12 字）。';}
+   else{box.className='service-status ready';label.textContent=`資料連線正常 · 後台 v5.3 · 已開放 ${STATE.openThrough}／4 區`;}
+   if(STATE.section!==6&&STATE.profile)renderNav();
+   return true;
+ }catch(e){
+   box.className='service-status error';
+   label.textContent=`後台連線異常：${e.message}。請確認 Apps Script 使用最新版 Code.gs、已執行 setup()、已設講師密碼，部署的存取權為「所有人」。`;
+   return false;
+ }finally{btn.disabled=false}
+}
+$('retryService').onclick=()=>diagnoseBackend();
 function storageGet(){try{return localStorage.getItem(STORE_KEY)||''}catch(_){return ''}}
 function storageSet(name){try{localStorage.setItem(STORE_KEY,name)}catch(_){}}
 function storageClear(){try{localStorage.removeItem(STORE_KEY)}catch(_){}}
-function draftKey(){return 'ra_v5_drafts_'+STATE.name.trim().toLocaleLowerCase('en-US')}
+function draftKey(){return 'ra_261204_v5_drafts_'+STATE.name.trim().toLocaleLowerCase('en-US')}
 function saveDrafts(){try{localStorage.setItem(draftKey(),JSON.stringify({introTopic:STATE.introTopic,introContent:STATE.introContent,processDrafts:STATE.processDrafts,caseDrafts:STATE.caseDrafts,discussionCase:STATE.discussionCase}))}catch(_){}}
 function readDrafts(){try{const x=JSON.parse(localStorage.getItem(draftKey())||'{}');if(x&&typeof x==='object'){STATE.introTopic=x.introTopic||'';STATE.introContent=x.introContent||'';STATE.processDrafts=x.processDrafts||{};STATE.caseDrafts=x.caseDrafts||{};STATE.discussionCase=x.discussionCase||''}}catch(_){}}
 function applyMine(){const m=STATE.mine||{};
@@ -185,7 +220,7 @@ function renderWelcome(){
    const name=input.value.trim();if(!name){status.textContent='請輸入姓名或暱稱。';status.classList.add('error');return}
    join.disabled=true;status.textContent='正在讀取進度……';status.classList.remove('error');
    try{const existed=await enterWithName(name);showToast(existed?'已接續先前儲存的回答':'已建立你的工作坊進度')}
-   catch(e){status.textContent=e.message;status.classList.add('error')}finally{join.disabled=false}
+   catch(e){status.textContent='無法進入：'+e.message+'。請講師確認上方「後台連線」狀態。';status.classList.add('error')}finally{join.disabled=false}
  });
  input.addEventListener('keydown',e=>{if(e.key==='Enter')join.click()});
  append(card,label,input,warning,actions(join),status);root.append(card);
@@ -536,7 +571,7 @@ function renderAdmin(root){
      if(!input.value.trim()){status.textContent='請輸入講師密碼。';status.classList.add('error');return}
      login.disabled=true;status.textContent='正在驗證……';status.classList.remove('error');
      try{const res=await apiWrite({action:'adminStatus',password:input.value});STATE.adminPassword=input.value;STATE.adminSnapshot=res.data;STATE.openThrough=Number(res.data?.openThrough)||STATE.openThrough;renderNav();renderAdminFresh()}
-     catch(e){status.textContent=e.message;status.classList.add('error')}
+     catch(e){status.textContent='無法登入講師後台：'+e.message+'。請確認 Apps Script 指令碼屬性的 RA5_ADMIN_PASSWORD，以及部署存取權。';status.classList.add('error')}
      finally{login.disabled=false}
    });
    input.addEventListener('keydown',e=>{if(e.key==='Enter')login.click()});
@@ -561,11 +596,18 @@ async function adminRefresh(status){try{const res=await apiWrite({action:'adminS
 async function adminMove(action,btn,status){btn.disabled=true;status.textContent='正在調整開放狀態……';try{const result=await apiWrite({action,password:STATE.adminPassword,expected:STATE.adminSnapshot.openThrough});STATE.adminSnapshot=result.data;STATE.openThrough=Number(result.data.openThrough);renderNav();renderAdminFresh();showToast(result.message)}catch(e){status.textContent=e.message;status.classList.add('error')}finally{btn.disabled=false}}
 (async()=>{
  startPolling();
- try{const config=await api({action:'settings'});STATE.openThrough=Number(config.openThrough)||1}catch(_){/* 留待進入頁面提示 */}
- const remembered=storageGet();const requested=decodeHash();
- if(requested.section===6){STATE.section=6;render();return}
- if(remembered){try{await enterWithName(remembered)}catch(_){storageClear();STATE.name='';STATE.profile=null;renderWelcome()}}
+ const requested=decodeHash();STATE.section=requested.section;STATE.mode=requested.mode;
+ // 不等待 Apps Script 回應就先顯示畫面，避免網路或權限問題造成整個登入入口空白。
+ if(requested.section===6)render();
  else renderWelcome();
+ void diagnoseBackend();
+ const remembered=storageGet();
+ if(requested.section!==6&&remembered){
+   try{await enterWithName(remembered)}
+   catch(e){storageClear();STATE.name='';STATE.profile=null;renderWelcome();
+     const panel=$('welcome').querySelector('.panel');if(panel)panel.append(paragraph('上次儲存的稱呼尚未恢復：'+e.message+'。可重新輸入稱呼，或先檢查上方連線狀態。','status error'));
+   }
+ }
  STATE.gateTimer=setInterval(()=>{if(!document.hidden)checkOpenThrough()},12000);
 })();
 
