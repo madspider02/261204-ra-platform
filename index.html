@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>合理調整宣導討論平台｜四區塊共思工作坊</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#294237;background:#f3f8f2;--blue:#397d58;--dark:#204933;--muted:#63796a;--line:#d9e8dc;--soft:#ecf6ee;--shadow:0 5px 20px #3154420a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}a{color:var(--blue)}:focus-visible{outline:3px solid #e4a347;outline-offset:3px}.hidden{display:none!important}.wrap{max-width:1050px;margin:24px auto;padding:0 18px}.hero{background:#dff0e3;border-radius:20px;padding:25px 28px 23px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-105px;top:-96px;background:#bbddc5}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.08em;color:#4b8560}.hero h1{font-size:clamp(25px,4vw,34px);margin:6px 0 8px;color:#1b4330;line-height:1.3}.hero p{margin:0;color:#496d55;line-height:1.8;max-width:730px}.identity{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;padding:15px 4px 10px}.identity strong{font-size:15px}.muted{color:var(--muted)}.tiny{font-size:13px}.layout{display:grid;grid-template-columns:226px minmax(0,1fr);gap:16px;align-items:start}.nav{background:white;border:1px solid var(--line);border-radius:17px;padding:10px;box-shadow:var(--shadow);position:sticky;top:12px}.nav-head{font-size:12px;color:var(--muted);font-weight:700;padding:12px 12px 7px}.nav-btn{width:100%;display:flex;align-items:center;text-align:left;gap:11px;border:1px solid transparent;background:transparent;border-radius:11px;padding:12px 10px;color:#355644}.nav-btn:hover{background:#f1f8f1}.nav-btn.active{background:#e0f1e6;border-color:#add9b8;color:#306e4c;font-weight:700}.nav-num{background:#e8f0e7;border-radius:8px;padding:4px 6px;color:#66846f;font-size:12px}.nav-btn.active .nav-num{background:#cce8d3;color:#2e7450}.nav-dot{margin-left:auto;color:#2d927a;font-size:18px;font-weight:900}.workspace{min-width:0}.panel{background:white;border:1px solid #e1e9ef;border-radius:18px;padding:24px;margin-bottom:16px;box-shadow:var(--shadow)}.panel h2{font-size:22px;margin:0 0 9px;color:#244a32}.panel h3{font-size:17px;margin:0 0 10px}.intro{line-height:1.8;margin:2px 0 15px;color:#617665;font-size:15px}.section-top{display:flex;gap:12px;flex-wrap:wrap;align-items:start;justify-content:space-between;margin-bottom:14px}.section-top>div:first-child{flex:1;min-width:240px}.seg{display:flex;gap:3px;background:#e6f3e8;padding:4px;border-radius:12px;align-self:start}.seg button{background:transparent;border:0;border-radius:9px;padding:9px 13px;color:#648372;font-weight:700;font-size:14px}.seg button.active{background:white;color:#2e7252;box-shadow:0 1px 4px #306e421a}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{display:flex;align-items:center;gap:11px;padding:17px;border:2px solid #d6e6da;border-radius:14px;background:white;color:inherit;text-align:left;font-weight:700}.choice:hover{border-color:#8dbd9c}.choice[aria-pressed=true]{border-color:#4b9467;background:#eaf6ed}.choice .symbol{font-size:24px}.check{margin-left:auto;color:#3b8960}.field-label{display:block;margin:19px 0 9px;font-size:15px;font-weight:750;color:#304f3a}.field-label small{font-weight:400;color:#778894}.textbox,input[type=text],input[type=password]{width:100%;border:1px solid #bed5c3;border-radius:11px;background:white;color:#274331;padding:12px 13px;line-height:1.65}.textbox{min-height:120px;resize:vertical}.textbox:focus,input:focus{border-color:#4b9467}.note{font-size:13px;color:#6d8070;line-height:1.75}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:17px}.action{border:0;background:var(--blue);color:white;padding:12px 19px;border-radius:11px;font-weight:750;min-height:43px}.action:hover:not(:disabled){background:#205c81}.action.secondary{background:#e5f2e7;color:#377650}.action.outline{border:1px solid #c4ddca;background:white;color:#377650}.action.small{padding:8px 12px;min-height:34px;font-size:13px}.status{font-size:14px;color:#427451;line-height:1.6;min-height:20px}.status.error{color:#b43a42}.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pill{border:1px solid #bbdbbf;border-radius:100px;padding:9px 14px;background:white;color:#5b7863;font-weight:650;font-size:14px}.pill.active{background:#397d58;color:white;border-color:#397d58}.hint{border-left:3px solid #a2cdae;background:#f4faf4;padding:10px 13px;border-radius:0 10px 10px 0;font-size:14px;line-height:1.75;color:#4d6b52;margin:14px 0}.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stage-tab{border:1px solid #d4e8d8;border-radius:12px;text-align:left;padding:12px 11px;background:#fff;color:#4e6a7a;font-size:13px}.stage-tab strong{display:block;color:#2e6847;font-size:14px;line-height:1.5}.stage-tab.active{border:2px solid #519c6e;background:#eaf6ed;padding:11px 10px}.stage-tab .done{color:#3f9867;font-weight:750}.case-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.case-button{background:white;border:1px solid #d2e5d6;border-radius:12px;padding:12px;text-align:left;line-height:1.55;color:#365a42}.case-button.active{border:2px solid #4c9469;padding:11px;background:#eff8f0}.case-button span{display:block;font-size:12px;color:#6e8a9a}.case-story{margin-top:14px;padding:17px;background:#f4f8f2;border:1px solid #e1ece2;border-radius:13px;line-height:1.85;font-size:15px}.case-story h3{margin:0 0 7px}.case-story p{margin:0}.principle-card{background:#f6faf6;border:1px solid #d9e8db;border-radius:13px;padding:14px 16px;margin:13px 0}.principle-card h4{margin:0 0 6px;font-size:16px;color:#316c49}.principle-card .field-label{margin-top:10px}.principle-card .textbox{min-height:76px}.principle-prompt{font-size:14px;line-height:1.7;color:#617765;margin:0}.unit-summary{padding:12px 14px;margin:10px 0;background:#f4faf4;border-radius:12px}.unit-summary h4{margin:0 0 10px;font-size:14px}.unit-pill{display:inline-block;background:white;border:1px solid #d6e8d9;border-radius:100px;margin:0 6px 6px 0;padding:4px 10px;font-size:13px;color:#3b714b}.principle-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.judgment{font-size:13px;background:#eef3f7;padding:4px 9px;border-radius:8px;color:#3b5f77;font-weight:700}.reference{margin:17px 0 0;padding:12px 16px;background:#f5f8f4;border:1px solid #d8eadb;border-radius:12px;font-size:14px;line-height:1.8}.reference summary{cursor:pointer;font-weight:750;color:#32684f}.barrow{margin:14px 0}.barhead{display:flex;justify-content:space-between;gap:9px;font-size:14px;margin-bottom:6px}.track{background:#e5f0e6;height:11px;border-radius:12px;overflow:hidden}.fill{height:100%;border-radius:12px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{background:#ebf7ed;border-radius:12px;padding:13px}.stat small{color:#697e8e}.stat strong{display:block;font-size:22px;color:#2e7250;margin-top:3px}.answer{border:1px solid #dce9df;border-radius:12px;padding:15px;margin:10px 0;background:white;line-height:1.8}.answer-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;margin-bottom:8px}.author{font-weight:750;color:#377c54;font-size:14px}.time{color:#7c9380;font-size:12px}.tag{display:inline-block;background:#eaf5ec;color:#3e845d;border-radius:100px;font-size:12px;padding:3px 9px;font-weight:700}.answer-text{white-space:pre-wrap;overflow-wrap:anywhere}.subanswer{border-top:1px dashed #e1e7ec;margin-top:12px;padding-top:10px}.subanswer .label{font-size:13px;color:#4b829f;font-weight:750}.empty{text-align:center;border:1px dashed #cfdee8;background:#f6faf6;border-radius:13px;padding:24px;color:#718697}.qthread{border:1px solid #dce9de;border-radius:14px;background:white;margin:13px 0;padding:16px}.qcontent{font-size:16px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.reply{background:#f3f9f3;border-radius:11px;margin-top:10px;padding:12px 14px}.reply .answer-text{font-size:14px}.replybox{margin-top:12px}.replybox textarea{min-height:80px}.inline-note{margin-left:6px;color:#7e91a0}.danger-link{border:0;background:transparent;color:#ad5055;font-size:12px;text-decoration:underline;padding:3px}.welcome{max-width:690px;margin:20px auto 0}.welcome h2{font-size:21px;color:#2e6848;margin:0 0 12px}.welcome label{display:block;font-size:15px;font-weight:700;margin-bottom:8px}.welcome .flex{display:flex;flex-wrap:nowrap;gap:10px;align-items:center}.welcome .flex span{flex:1;min-width:0}.welcome input[type=checkbox]{width:19px;height:19px;accent-color:#397d58}.divider{height:1px;background:#dbe9df;margin:20px 0}.restore{background:#f6fafc;padding:16px;border-radius:12px}.identity strong{color:#2f6a47}.id-help{font-size:13px;color:#718697}.codebox{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1px;border:1px solid #b0d4b9;background:#ebf7ed;border-radius:9px;padding:10px 12px;display:inline-block;max-width:100%;word-break:break-all}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:100;background:#2e5740;color:white;padding:12px 18px;border-radius:12px;box-shadow:0 10px 25px #213c4b33;font-size:14px;max-width:90vw}.footer{text-align:center;color:#798c9a;font-size:13px;margin:22px 0 30px;line-height:1.8}
+@media(max-width:760px){.layout{display:block}.nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:12px 0;padding:7px}.nav-head{display:none}.nav-btn{font-size:13px;padding:10px 7px}.nav-num{padding:3px}.panel{padding:18px}.case-menu,.stages{grid-template-columns:1fr}.case-button{padding:10px 13px}.case-button.active{padding:9px 12px}.stage-tab{padding:9px 11px}.stage-tab.active{padding:8px 10px}.hero{padding:22px 20px}.wrap{margin:12px auto}.seg{width:100%;justify-content:space-between}.seg button{flex:1}}
+@media(max-width:480px){.choices{grid-template-columns:1fr}.identity{align-items:start}.identity .actions{margin-top:0}.stats{gap:8px}.stat strong{font-size:19px}}
+
+/* v4: 個人回應彙整（螢幕預覽與 A4 PDF 列印版共用） */
+.nav-export{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:#ebf7ed;color:#215c80;border:1px solid #b9d8bf;border-radius:11px;padding:12px 10px;font-weight:750;margin-top:10px}
+.nav-export.active,.nav-export:hover{background:#e2f1f9;border-color:#86c6a0}
+.summary-intro{background:#f4faf4;border:1px solid #d9e9dc;border-radius:12px;padding:13px 16px;margin:14px 0;line-height:1.75;font-size:14px;color:#4d6b52}
+.summary-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:15px 0}
+.personal-report{background:white;color:#223a4d;font-size:14px;line-height:1.78;max-width:100%;overflow-wrap:anywhere}
+.personal-report .pr-hero{background:#e2f2e6;border-bottom:3px solid #72ac81;border-radius:12px;padding:22px 24px;margin:0 0 16px}
+.personal-report .pr-kicker{color:#4f8966;font-size:12px;font-weight:750;letter-spacing:.07em}
+.personal-report h1{font-size:26px;color:#1f4d35;line-height:1.35;margin:6px 0 12px}
+.personal-report .pr-meta{display:flex;gap:12px 24px;flex-wrap:wrap;font-size:13px;color:#587761}
+.personal-report .pr-note{font-size:12px;color:#687e8d;line-height:1.7;margin:12px 0 22px}
+.personal-report h2{font-size:19px;line-height:1.5;color:#2e704d;background:#ecf6ee;border-left:5px solid #8abd9c;margin:24px 0 12px;padding:9px 13px;break-after:avoid}
+.personal-report h3{font-size:15px;color:#264f68;margin:0 0 9px;break-after:avoid}
+.personal-report .pr-card{border:1px solid #dce8ef;border-radius:11px;margin:11px 0 17px;padding:15px 18px;break-inside:auto}
+.personal-report .pr-row{margin:8px 0}
+.personal-report .pr-label{color:#547b61;font-size:12px;font-weight:750;display:block;margin-bottom:3px}
+.personal-report .pr-value{white-space:pre-wrap;overflow-wrap:anywhere;color:#294735}
+.personal-report .pr-empty{color:#8698a4;font-style:italic}
+.personal-report .pr-tag{display:inline-block;background:#e6f4e9;color:#367b56;font-weight:700;border-radius:999px;padding:2px 12px;font-size:12px}
+.personal-report .pr-divider{border-top:1px dashed #d6e4ec;margin:12px 0}
+.personal-report .pr-minor{font-size:12px;color:#638093}
+.personal-report .pr-footer{border-top:1px solid #e0ece2;color:#7b9180;font-size:11px;padding:12px 3px;margin-top:22px}
+#printSheet{display:none}
+@media(max-width:760px){.personal-report h1{font-size:23px}.personal-report .pr-hero{padding:19px}.personal-report .pr-card{padding:13px}}
+@page{size:A4;margin:15mm 15mm 17mm}
+@media print{
+  html,body{background:#fff!important;color:#20384a!important;margin:0!important;padding:0!important}
+  body>.wrap,body>.toast{display:none!important}
+  #printSheet{display:block!important;margin:0;padding:0;max-width:none;overflow:visible}
+  #printSheet .personal-report{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:10.5pt;line-height:1.62}
+  #printSheet .personal-report .pr-hero{border-radius:0;padding:13px 15px;margin-bottom:13px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #printSheet .personal-report h1{font-size:21pt}
+  #printSheet .personal-report h2{font-size:14pt;margin:18px 0 9px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #printSheet .personal-report h3{font-size:11.5pt}
+  #printSheet .personal-report .pr-card{margin:8px 0 13px;padding:11px 13px;border-color:#cddfcf;break-inside:auto}
+  #printSheet .personal-report .pr-tag{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #printSheet .personal-report .pr-note{margin:10px 0 15px}
+  #printSheet .personal-report .pr-label{font-size:9pt}
+  #printSheet .personal-report .pr-footer{margin-top:17px}
+}
+
+/* v5：淡綠工作坊視覺、分階段開放與講師後台 */
+:root{--blue:#397d58;--dark:#204933;--muted:#607868;--line:#d9e8dc;--soft:#eff8f0}
+body{background:#f4f9f3;color:#294237}
+.hero{background:#e0f2e4}.hero:after{background:#c3e3cb}
+.action{background:#397d58}.action:hover:not(:disabled){background:#2d6548}
+.action.secondary,.nav-export{background:#e6f4e9;color:#2e704b}
+.nav-btn.active,.seg button.active,.choice[aria-pressed=true],.stage-tab.active,.case-button.active{background:#e9f7ec;border-color:#8cc69c;color:#286e48}
+.pill.active{background:#397d58;border-color:#397d58}.principle-card{background:#f5faf5}
+.nav-btn.locked{color:#92a699;opacity:.72;background:#f6f8f5;cursor:not-allowed}
+.nav-btn.locked .nav-num{background:#ecf0ec}.gate{background:#f1f8f2;border:1px dashed #94c8a2;border-radius:14px;padding:20px;line-height:1.85}
+.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.admin-card{border:1px solid #d2e5d7;background:#f5faf5;border-radius:14px;padding:17px;line-height:1.8}
+.admin-card.current{border:2px solid #6aae7e;background:#e9f7ec}
+.admin-card strong{display:block;font-size:16px;color:#285d40}
+.admin-number{font-size:26px;color:#34794e;font-weight:800}.admin-status{display:inline-block;border-radius:999px;background:#e1f0e5;color:#3a7653;padding:3px 10px;font-size:12px;font-weight:700}
+.name-warning{font-size:13px;color:#657b67;background:#f1f8ee;border-left:3px solid #83b792;padding:11px 13px;line-height:1.8;margin:14px 0}
+.stage-tab[aria-pressed=true]{border:2px solid #42956a;background:#e8f6eb}
+@media(max-width:560px){.admin-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero"><div class="eyebrow">合理調整 · 種子教師工作坊</div><h1>合理調整宣導討論平台</h1><p>從宣導重點、學校運作、案例推演到常見問題，分成四個區塊一起思考如何落實合理調整。</p></header>
+  <section id="welcome" class="welcome hidden"></section>
+  <section id="app" class="hidden">
+    <div class="identity"><div><strong id="userName"></strong> <span class="id-help"> · 以姓名／暱稱保留進度</span></div><div class="actions"><button class="action secondary small" id="exportMyPdf">彙整出我今天的回應</button><button class="action outline small" id="switchUser">切換參與者</button></div></div>
+    <div class="layout">
+      <nav id="nav" class="nav" aria-label="四個討論區塊"></nav>
+      <div class="workspace">
+        <section id="workArea" class="panel"></section>
+        <section id="resultArea" class="panel hidden"></section>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">合理調整宣導共思平台 · 共同交流 · 製作者：國教院黃彥融副研究員<br>開放式討論用，請勿填寫學生姓名、醫療資訊或可辨識個案的細節。 · <a href="#admin">講師後台</a></footer>
+</main>
+<div id="printSheet" aria-hidden="true"></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+'use strict';
+// 沿用目前 GitHub 網站的 Apps Script 網址。請在同一部署作業選「新版本」即可保留 /exec 網址。
+const API_URL='https://script.google.com/macros/s/AKfycbyFz3hUH4yGHPvxtYW0kdzNfPLFuzGpyAjunbxZqxzUpObXZGzVEePR6EenEtkrsT1DbQ/exec';
+const STORE_KEY='ra_platform_v5_nickname';
+const TOPICS=['理論','流程','案例','申訴'];
+const ICONS=['⚖️','🔄','📖','💬'];
+const COLORS=['#63a783','#9abd76','#4b9b8c','#b2bd67'];
+const BLOCKS=[['宣導重點','如果要向學校人員宣導合理調整，你認為什麼最重要？（可條列出宣導重點）'],['學校運作','選出你認為目前執行合理調整最具挑戰的階段，思考其中的問題與資源需求。'],['案例推演','從三個情境擇一，討論主責單位、四項原則與爭議；亦可選填自己的討論案例。'],['常見問題','提出疑問，也回應其他教師的提問。']];
+const STAGES=[{id:'1',title:'提起申請釐清狀況',hint:'受理窗口、學生聲音、障礙處境、資料佐證與個案需求。'},{id:'2',title:'對話討論確認措施',hint:'相關性、可行性、比例性，以及跨處室協作和替代方案。'},{id:'3',title:'執行調整追蹤檢討',hint:'分工執行、追蹤成效、修正調整及爭議處理。'}];
+const CASES=[
+ {id:'azhe',title:'案例一｜車禍阿哲的校園參與',subtitle:'嚴重骨折與暫時性行動障礙',page:'參考指引案例 4（印刷頁 13–14）',story:'阿哲在暑假搭乘家人所騎的摩托車出遊時發生嚴重車禍，造成骨盆骨折，經手術以鋼板、螺絲固定。醫師評估至少需要半年以上復原，期間須使用輪椅，並避免久站或上下樓梯。開學後，家長向學校提出合理調整申請，希望學校在阿哲復健期間，針對課程學習、活動參與及校園行動提供支持，兼顧安全與復學適應。',guide:'指引案例 4 由教務處啟動評估並協調跨處室合作，討論班級教室移至一樓、無障礙動線與電梯卡、體育及其他課程的參與調整，以及大型活動的支持。由相關單位執行，教務處彙整並追蹤，隨復健進度調整。主責業務的討論應視具體調整內容與各校分工而定。'},
+ {id:'dede',title:'案例二｜罕病德德參與體育與校外活動',subtitle:'罕見疾病與體能限制',page:'參考指引案例 2（印刷頁 11–12）',story:'德德進入國小後，因動作協調及平衡困難，影響體育課與體育表演會的參與。三年級時在導師建議下接受醫療評估，發現罹患罕見疾病「粒線體缺陷」，細胞較難產生足夠能量，需持續回診與接受照護。家長希望學校對課程學習、校外教學和體育表演會等需要較多體力的活動提供合理調整，使德德能安全參與。',guide:'指引案例 2 由教務處作為受理窗口，協調體育課、美勞活動、校外活動的參與方式，並與總務處討論防滑、扶手及教室位置等環境調整。學校統整措施、書面通知家長並每學期追蹤檢討。主責業務依調整措施所涉權責與各校組織分工協調。'},
+ {id:'xiaoyun',title:'案例三｜重大傷病小紜返校參與',subtitle:'重大傷病與學習參與',page:'參考指引案例 5（印刷頁 14–15）',story:'小紜因疲勞、發燒及瘀青等症狀就醫，經診斷為白血病。住院治療後狀況較穩定，已可返校，但仍須定期治療和追蹤。因免疫功能低下，飲食、環境衛生與體能負荷都需要留意。家長向學校提出合理調整申請，希望提供安全友善的學習環境及必要課業支持，以減少感染風險，維護健康與學習權益。',guide:'指引案例 5 由學務處受理，協調教務處、總務處、導師等討論餐食、教室清潔消毒、缺課期間的線上學習及低強度體育活動；由學務處統整執行並每學期檢討，必要時滾動調整。主責業務可依學校分工及具體需求討論。'}
+];
+const LEAD_UNITS=['學務處','教務處','輔導室','總務處','其他'];
+const PRINCIPLES=[
+ {id:'purpose',title:'目的性',prompt:'所提調整是否有助於參與學校教育活動，且不改變課程或學習任務的核心目的？'},
+ {id:'relevance',title:'相關性',prompt:'所提調整是否與學生的障礙處境及參與困難相關，並有助於減少或排除阻礙？'},
+ {id:'feasibility',title:'可行性',prompt:'在法律及學校實務上，這項措施是否可執行？還需要哪些單位或資源支持？'},
+ {id:'proportionality',title:'比例性（不成比例或過度負擔）',prompt:'衡量所需人力、經費、時間與可得支持資源後，是否未構成不成比例或過度負擔？'}
+];
+const JUDGMENTS=['符合','尚待釐清','不符合'];
+const $=id=>document.getElementById(id);
+const STATE={name:'',profile:null,mine:null,openThrough:1,section:1,mode:'form',stage:'1',caseId:'azhe',discussionCase:'',introTopic:'',introContent:'',processDrafts:{},caseDrafts:{},filter:'全部',results:{},loading:false,resultBusy:false,timer:null,gateTimer:null,toastTimer:null,adminPassword:'',adminSnapshot:null,personalReport:null};
+function E(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n}
+function append(parent,...children){children.forEach(ch=>parent.append(ch));return parent}
+function paragraph(text,cls){return E('p',cls||'',text)}
+function button(text,fn,cls){const b=E('button',cls||'action',text);b.type='button';b.addEventListener('click',fn);return b}
+function labelText(t,small=''){const n=E('label','field-label',t);if(small)n.append(E('small','',` ${small}`));return n}
+function field(value,placeholder,limit,onInput){const t=E('textarea','textbox');t.value=value||'';t.placeholder=placeholder;t.maxLength=limit;t.addEventListener('input',()=>onInput(t.value));return t}
+let fieldIdCounter=0;
+function labeledField(root,title,small,value,placeholder,limit,onInput){
+ const lab=labelText(title,small),t=field(value,placeholder,limit,onInput);t.id='raField_'+(++fieldIdCounter);lab.htmlFor=t.id;root.append(lab,t);return t;
+}
+function note(text){return paragraph(text,'note')}
+function actions(...items){return append(E('div','actions'),...items)}
+function showToast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');clearTimeout(STATE.toastTimer);STATE.toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),4000)}
+function isConfigured(){return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(API_URL)}
+let requestNo=0;
+function api(params){return new Promise((resolve,reject)=>{
+  if(!isConfigured())return reject(new Error('請先設定 Apps Script 網址。'));
+  const cb='ra_cb_'+Date.now()+'_'+(++requestNo);const s=document.createElement('script');let done=false;
+  const timer=setTimeout(()=>finish(new Error('連線逾時，請檢查 Apps Script 部署設定。')),18000);
+  function finish(err,data){if(done)return;done=true;clearTimeout(timer);delete window[cb];s.remove();err?reject(err):resolve(data)}
+  window[cb]=data=>{if(data&&data.ok)finish(null,data);else finish(new Error(data&&data.error||'後台處理失敗'))};
+  s.onerror=()=>finish(new Error('連線失敗，請檢查網址及部署權限。'));
+  s.src=API_URL+'?'+new URLSearchParams({...params,callback:cb,nonce:Date.now()}).toString();document.head.append(s);
+})}
+// 文字內容透過 POST 傳送；等待 Apps Script 寫入回條，成功後才對參與者顯示已儲存。
+async function apiWrite(params){
+  if(!isConfigured())throw new Error('請先設定 Apps Script 網址。');
+  const random=new Uint8Array(16);crypto.getRandomValues(random);const receiptId=Array.from(random,b=>b.toString(16).padStart(2,'0')).join('');
+  const body=JSON.stringify({...params,receiptId});
+  try{await fetch(API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,redirect:'follow'})}
+  catch(_){throw new Error('未能連接寫入服務，請檢查網路後重試。')}
+  for(let i=0;i<15;i++){
+    await new Promise(resolve=>setTimeout(resolve,i<4?600:1100));
+    try{
+      const res=await api({action:'receipt',receiptId});
+      if(res.ready){if(!res.success)throw new Error(res.message||'寫入失敗');return {ok:true,message:res.message||'已儲存',data:res.data||null}}
+    }catch(err){if(err.message&&err.message!=='連線逾時，請檢查 Apps Script 部署設定。')throw err}
+  }
+  throw new Error('尚未收到後台確認。請先到「大家的想法」查看是否已寫入，避免重複提交。');
+}
+function storageGet(){try{return localStorage.getItem(STORE_KEY)||''}catch(_){return ''}}
+function storageSet(name){try{localStorage.setItem(STORE_KEY,name)}catch(_){}}
+function storageClear(){try{localStorage.removeItem(STORE_KEY)}catch(_){}}
+function draftKey(){return 'ra_v5_drafts_'+STATE.name.trim().toLocaleLowerCase('en-US')}
+function saveDrafts(){try{localStorage.setItem(draftKey(),JSON.stringify({introTopic:STATE.introTopic,introContent:STATE.introContent,processDrafts:STATE.processDrafts,caseDrafts:STATE.caseDrafts,discussionCase:STATE.discussionCase}))}catch(_){}}
+function readDrafts(){try{const x=JSON.parse(localStorage.getItem(draftKey())||'{}');if(x&&typeof x==='object'){STATE.introTopic=x.introTopic||'';STATE.introContent=x.introContent||'';STATE.processDrafts=x.processDrafts||{};STATE.caseDrafts=x.caseDrafts||{};STATE.discussionCase=x.discussionCase||''}}catch(_){}}
+function applyMine(){const m=STATE.mine||{};
+ if(m.intro&&!STATE.introContent){STATE.introTopic=m.intro.topic;STATE.introContent=m.intro.content}
+ (m.process||[]).forEach(x=>{if(!STATE.processDrafts[x.stage]||!STATE.processDrafts[x.stage].problem)STATE.processDrafts[x.stage]={problem:x.problem,resources:x.resources}});
+ if((m.process||[]).length)STATE.stage=m.process[0].stage;
+ (m.cases||[]).forEach(x=>{if(!STATE.caseDrafts[x.caseId])STATE.caseDrafts[x.caseId]=caseFromServer(x)});
+ if((m.cases||[]).length){STATE.caseId=m.cases[0].caseId;if(!STATE.discussionCase)STATE.discussionCase=m.cases[0].discussionCase||''}
+}
+function isOpen(n){return Number(n)<=STATE.openThrough}
+function setView(section,mode){
+ if(!isOpen(section)){showToast('區塊 '+section+' 尚未由講師開放。');return}
+ location.hash='s'+section+(mode==='results'?'-results':'');
+}
+function decodeHash(){if(location.hash==='#admin')return {section:6,mode:'form'};if(location.hash==='#summary')return {section:5,mode:'form'};const m=location.hash.match(/^#s([1-4])(-results)?$/);return m?{section:Number(m[1]),mode:m[2]?'results':'form'}:{section:1,mode:'form'}}
+function navFromHash(){const x=decodeHash();if(STATE.section===6&&x.section!==6){STATE.adminPassword='';STATE.adminSnapshot=null}STATE.section=x.section;STATE.mode=x.mode;render();if(x.section===5)loadPersonalSummary();else if(x.section<=4&&isOpen(x.section)&&(x.mode==='results'||x.section===4))loadResults()}
+function renderWelcome(){
+ $('app').classList.add('hidden');$('welcome').classList.remove('hidden');const root=$('welcome');root.replaceChildren();
+ const card=E('div','panel');append(card,E('h2','', '加入或繼續工作坊'),paragraph('只要輸入上次使用的姓名或暱稱，就能在這裡接續已儲存的填答；首次使用則會自動建立進度。','intro'));
+ const label=E('label','','你的姓名或暱稱');label.htmlFor='joinName';
+ const input=E('input');input.type='text';input.id='joinName';input.maxLength=30;input.placeholder='例如：王老師、晨光老師、匿名小綠';input.autocomplete='nickname';
+ const warning=E('p','name-warning','請使用自己專屬、不與其他人重複的稱呼。系統只靠稱呼辨認進度；知道相同稱呼的人也可能修改那份回答，因此不要輸入私人或學生敏感資料。你的稱呼與已發布的回答會在全體討論頁顯示。');
+ const status=E('p','status');const join=button('進入／繼續我的進度',async()=>{
+   const name=input.value.trim();if(!name){status.textContent='請輸入姓名或暱稱。';status.classList.add('error');return}
+   join.disabled=true;status.textContent='正在讀取進度……';status.classList.remove('error');
+   try{const existed=await enterWithName(name);showToast(existed?'已接續先前儲存的回答':'已建立你的工作坊進度')}
+   catch(e){status.textContent=e.message;status.classList.add('error')}finally{join.disabled=false}
+ });
+ input.addEventListener('keydown',e=>{if(e.key==='Enter')join.click()});
+ append(card,label,input,warning,actions(join),status);root.append(card);
+ const browse=E('div','panel');append(browse,E('h3','', '先看看大家的想法'),note('已開放的區塊可以觀看公開結果，填答與回覆則需要先輸入稱呼。'),actions(button('瀏覽已開放的討論',()=>{STATE.name='';STATE.profile=null;$('welcome').classList.add('hidden');$('app').classList.remove('hidden');setView(1,'results');navFromHash()},'action outline')));root.append(browse);
+}
+async function enterWithName(name){
+ const joined=await api({action:'join',name});
+ const canonical=joined.profile.name;
+ const res=await api({action:'mine',name:canonical});
+ STATE.name=canonical;STATE.profile=res.profile;STATE.mine=res;STATE.openThrough=Number(res.openThrough)||1;
+ STATE.introTopic='';STATE.introContent='';STATE.processDrafts={};STATE.caseDrafts={};STATE.discussionCase='';
+ readDrafts();applyMine();storageSet(canonical);
+ $('welcome').classList.add('hidden');$('app').classList.remove('hidden');
+ if(STATE.section===6||STATE.section>STATE.openThrough)location.hash='s1';
+ navFromHash();return joined.existing;
+}
+function renderNav(){
+ const el=$('nav');el.replaceChildren(E('div','nav-head',`工作坊四個區塊 · 已開放 ${STATE.openThrough}/4`));
+ BLOCKS.forEach((x,i)=>{
+   const n=i+1,open=isOpen(n);const b=E('button','nav-btn'+(STATE.section===n?' active':'')+(!open?' locked':''));b.type='button';b.disabled=!open;
+   const done=!!STATE.mine&&(n===1?!!STATE.mine.intro:n===2?(STATE.mine.process||[]).length>0:n===3?(STATE.mine.cases||[]).length>0:(STATE.mine.questions||[]).length>0);
+   append(b,E('span','nav-num',String(n).padStart(2,'0')),E('span','',x[0]));
+   if(!open)b.append(E('span','nav-dot','🔒'));
+   else if(done)b.append(E('span','nav-dot','✓'));
+   b.title=open?'點擊進入討論':'等待講師開放';
+   b.onclick=()=>setView(n,'form');el.append(b);
+ });
+ const ex=button('▤  彙整出我今天的回應',()=>{if(!STATE.name){showToast('請先輸入姓名或暱稱');return}location.hash='summary'},'nav-export'+(STATE.section===5?' active':''));el.append(ex);
+}
+function render(){
+ if(STATE.section===6){$('welcome').classList.add('hidden');$('app').classList.remove('hidden');$('userName').textContent='講師後台';$('exportMyPdf').classList.add('hidden');$('switchUser').classList.add('hidden');renderNav();$('resultArea').classList.add('hidden');const root=$('workArea');root.replaceChildren();renderAdmin(root);return}
+ if(!STATE.name&&!STATE.profile&&STATE.mode==='form'){renderWelcome();return}
+ $('welcome').classList.add('hidden');$('app').classList.remove('hidden');$('userName').textContent=STATE.profile?STATE.profile.name:'訪客瀏覽';$('exportMyPdf').classList.toggle('hidden',!STATE.name);$('switchUser').classList.toggle('hidden',!STATE.name);
+ renderNav();const area=$('workArea');area.replaceChildren();
+ if(STATE.section===5){$('resultArea').classList.add('hidden');renderSummaryShell(area);return}
+ if(!isOpen(STATE.section)){
+  $('resultArea').classList.add('hidden');append(area,E('h2','',`區塊 ${STATE.section}｜尚未開放`),E('div','gate','請等待講師在後台開放這個區塊。先前已送出的回答會保留；開放後就能繼續填寫。'),actions(button('返回已開放的區塊',()=>setView(STATE.openThrough,'form'),'action secondary')));return;
+ }
+ const heading=E('div','section-top'),info=E('div');append(info,E('h2','',`區塊 ${STATE.section}｜${BLOCKS[STATE.section-1][0]}`),paragraph(BLOCKS[STATE.section-1][1],'intro'));heading.append(info);
+ const seg=E('div','seg'),formBtn=button('我的填答',()=>setView(STATE.section,'form'),''),resultBtn=button('大家的想法',()=>setView(STATE.section,'results'),'');formBtn.className=STATE.mode==='form'?'active':'';resultBtn.className=STATE.mode==='results'?'active':'';append(seg,formBtn,resultBtn);heading.append(seg);area.append(heading);
+ $('resultArea').classList.toggle('hidden',STATE.mode!=='results');
+ if(STATE.mode==='form'){
+  if(!STATE.name){area.append(note('請先輸入姓名或暱稱，再開始填答。'),actions(button('前往填寫稱呼',()=>{STATE.profile=null;renderWelcome()})));return}
+  if(STATE.section===1)renderIntro(area);
+  if(STATE.section===2)renderProcess(area);
+  if(STATE.section===3)renderCases(area);
+  if(STATE.section===4)renderAsk(area);
+ }else area.append(note('以下是所有已送出的公開回答，每 20 秒重新讀取一次。'));
+ if(STATE.section===4&&STATE.mode==='form'){
+  const inline=$('resultArea');inline.classList.remove('hidden');inline.replaceChildren(E('h3','', '大家提出的問題與回覆'),note('你可以直接回覆其他老師的提問。'));renderResultContent(inline,4)
+ }
+}
+async function write(action,payload,btn,status,after){
+ if(STATE.loading)return;STATE.loading=true;btn.disabled=true;status.classList.remove('error');status.textContent='正在儲存，請稍候……';
+ try{const res=await apiWrite({action,name:STATE.name,...payload});status.textContent=res.message||'已儲存';showToast(res.message||'已儲存');await refreshMine();if(after)after(res)}
+ catch(e){status.textContent=e.message;status.classList.add('error');if(e.message.includes('尚未由講師開放'))await checkOpenThrough()}
+ finally{STATE.loading=false;btn.disabled=false}
+}
+async function refreshMine(){try{const m=await api({action:'mine',name:STATE.name});STATE.profile=m.profile;STATE.mine=m;STATE.openThrough=Number(m.openThrough)||STATE.openThrough;renderNav()}catch(_){}}
+
+function renderIntro(root){
+ append(root,E('h3','', '1. 你認為哪個主題最重要？（單選）'));
+ const choices=E('div','choices');TOPICS.forEach((t,i)=>{const b=E('button','choice');b.type='button';b.setAttribute('aria-pressed',String(t===STATE.introTopic));append(b,E('span','symbol',ICONS[i]),E('span','',`合理調整的${t}`));if(t===STATE.introTopic)b.append(E('span','check','✓'));b.addEventListener('click',()=>{STATE.introTopic=t;saveDrafts();renderIntroFresh()});choices.append(b)});root.append(choices);
+ root.append(labelText('2. 在這個主題下，應該向學校人員說明哪些內容？','最多 800 字'));
+ const t=field(STATE.introContent,'請根據實務經驗，寫出你認為值得宣導的重點……',800,v=>{STATE.introContent=v;saveDrafts()});root.append(t);
+ root.append(note('填寫內容與你選擇的名稱會呈現在全體結果頁。再次儲存將更新原答案，不重複計票。'));
+ const stat=E('p','status');const save=button(STATE.mine&&STATE.mine.intro?'更新我的回答':'儲存我的回答',()=>write('saveIntro',{topic:STATE.introTopic,content:STATE.introContent.trim()},save,stat));root.append(actions(save,button('查看票選與回答',()=>setView(1,'results'),'action secondary')),stat);
+}
+function renderIntroFresh(){const root=$('workArea');root.replaceChildren();const head=E('div','section-top');const info=E('div');append(info,E('h2','', '區塊 1｜宣導重點'),paragraph(BLOCKS[0][1],'intro'));head.append(info);const seg=E('div','seg');append(seg,button('我的填答',()=>setView(1,'form'),'active'),button('大家的想法',()=>setView(1,'results'),''));head.append(seg);root.append(head);renderIntro(root)}
+function getProcessDraft(){return STATE.processDrafts[STATE.stage]||{problem:'',resources:''}}
+function renderProcess(root){
+ root.append(E('h3','', '1. 哪一個階段是學校執行合理調整時最大的挑戰？（單選）'));
+ const tabs=E('div','stages');STAGES.forEach(s=>{
+  const b=E('button','stage-tab'+(STATE.stage===s.id?' active':''));b.type='button';b.setAttribute('aria-pressed',String(STATE.stage===s.id));
+  append(b,E('span','',`階段 ${s.id}`),E('strong','',s.title));
+  b.onclick=()=>{STATE.stage=s.id;saveDrafts();render()};tabs.append(b)
+ });root.append(tabs);
+ const cur=STAGES.find(s=>s.id===STATE.stage);root.append(paragraph(cur.hint,'hint'));
+ const saved=(STATE.mine?.process||[])[0];if(saved)root.append(note(`上次儲存的選擇：階段 ${saved.stage}｜${STAGES.find(s=>s.id===saved.stage)?.title||''}。可更改選擇，重新儲存會取代舊回答。`));
+ const d=getProcessDraft();
+ labeledField(root,'A. 在這個階段，學校可能產生什麼問題？','最多 650 字',d.problem,'請具體描述可能遇到的行政、教學、溝通或權益問題……',650,v=>{STATE.processDrafts[STATE.stage]??={problem:'',resources:''};STATE.processDrafts[STATE.stage].problem=v;saveDrafts()});
+ labeledField(root,'B. 為了處理這些問題，學校可能需要哪些資源？','最多 650 字',d.resources,'請思考所需人力、專業支持、行政協調、經費或資訊……',650,v=>{STATE.processDrafts[STATE.stage]??={problem:'',resources:''};STATE.processDrafts[STATE.stage].resources=v;saveDrafts()});
+ root.append(note('每位老師只需選擇一個最具挑戰的階段，填寫原本的兩個問題。之後仍可回來修改。'));
+ const status=E('p','status');const save=button('儲存我的階段選擇與回答',()=>{const x=getProcessDraft();write('saveProcess',{stage:STATE.stage,problem:x.problem.trim(),resources:x.resources.trim()},save,status)});
+ root.append(actions(save,button('看大家選擇的階段',()=>setView(2,'results'),'action secondary')),status)
+}
+
+function newCaseDraft(){return {leadUnit:'',leadOther:'',measures:'',purposeChoice:'',purposeNote:'',relevanceChoice:'',relevanceNote:'',feasibilityChoice:'',feasibilityNote:'',proportionalityChoice:'',proportionalityNote:'',dispute:''}}
+function caseFromServer(x){return {...newCaseDraft(),...x}}
+function getCaseDraft(){return STATE.caseDrafts[STATE.caseId]||newCaseDraft()}
+function updateCase(key,value){const d=STATE.caseDrafts[STATE.caseId]??=newCaseDraft();d[key]=value;saveDrafts()}
+function caseChoice(root,id,current,options,update){
+ const row=E('div','pillrow');row.setAttribute('role','group');row.setAttribute('aria-label',id);
+ options.forEach(item=>{const b=button(item,()=>{update(item);Array.from(row.children).forEach(ch=>{ch.classList.toggle('active',ch.textContent===item);ch.setAttribute('aria-pressed',String(ch.textContent===item))})},'pill'+(current===item?' active':''));b.setAttribute('aria-pressed',String(current===item));row.append(b)});
+ root.append(row);return row;
+}
+function renderCases(root){
+ root.append(E('h3','', '請從以下三個案例擇一填寫'));root.append(note('每位老師只需分析一個案例；若改選並儲存，新的案例將取代先前的案例回答。'));
+ const menu=E('div','case-menu');CASES.forEach(c=>{const b=E('button','case-button'+(STATE.caseId===c.id?' active':''));b.type='button';append(b,E('strong','',c.title),E('span','',c.subtitle));b.onclick=()=>{STATE.caseId=c.id;render()};menu.append(b)});root.append(menu);
+ const c=CASES.find(x=>x.id===STATE.caseId);const story=E('div','case-story');append(story,E('h3','',c.title),paragraph(c.story),note(c.page));root.append(story);
+ const d=getCaseDraft();
+ root.append(E('h3','field-label','一、這個案例由哪個單位主責？'));
+ root.append(note('請選擇你認為適合擔任主責的業務單位。受理窗口和實際執行單位不一定相同，仍需依各校的組織分工協調。'));
+ const unitRow=caseChoice(root,'主責業務單位',d.leadUnit,LEAD_UNITS,v=>{updateCase('leadUnit',v);otherWrap.classList.toggle('hidden',v!=='其他')});
+ const otherWrap=E('div',d.leadUnit==='其他'?'':'hidden');const lab=E('label','field-label','其他主責業務單位（請填寫）');lab.htmlFor='caseOtherUnit';const other=E('input');other.type='text';other.id='caseOtherUnit';other.maxLength=80;other.value=d.leadOther||'';other.placeholder='請輸入單位名稱';other.addEventListener('input',()=>updateCase('leadOther',other.value));append(otherWrap,lab,other);root.append(otherWrap);
+ labeledField(root,'二、你建議討論哪些具體調整措施？','最多 550 字',d.measures,'例如：環境、課程、活動參與或行政協調的具體作法……',550,v=>updateCase('measures',v));
+ root.append(E('h3','field-label','三、逐項確認合理調整的四個原則'));
+ root.append(note('請判斷每項原則：選擇「符合」無須填寫理由；選擇「尚待釐清」或「不符合」時，請填寫判斷依據或需補充的資訊。'));
+ PRINCIPLES.forEach((p,i)=>{
+   const block=E('section','principle-card');append(block,E('h4','',`${i+1}. ${p.title}`),paragraph(p.prompt,'principle-prompt'));
+   const key=p.id+'Choice';
+   const reasonWrap=E('div',d[key]==='符合'?'hidden':'');
+   caseChoice(block,p.title,d[key],JUDGMENTS,v=>{
+     updateCase(key,v);
+     reasonWrap.classList.toggle('hidden',v==='符合');
+     if(v==='符合'){updateCase(p.id+'Note','');reasonInput.value='';}
+   });
+   const reasonInput=labeledField(reasonWrap,'你的判斷依據或需要釐清的資訊','選擇「尚待釐清」或「不符合」時必填，最多 420 字',d[p.id+'Note'],'請簡要說明理由或需要補充的資訊……',420,v=>updateCase(p.id+'Note',v));
+   block.append(reasonWrap);
+   root.append(block);
+ });
+ labeledField(root,'四、這個案例在學校執行時，可能出現的爭議或困難在哪？（若無，可填無）','最多 850 字',d.dispute,'請思考對話協商、客觀書面理由、可行替代方案，以及申訴管道……',850,v=>updateCase('dispute',v));
+  labeledField(root,'五、你還有其他可供大家討論的案例嗎？（選填）','最多 800 字',STATE.discussionCase,'請以去識別化方式描述學校曾遇到或可能遇到的合理調整情境……',800,v=>{STATE.discussionCase=v;saveDrafts()});
+  root.append(note('案例依教育部 114 年 8 月《各教育階段學校及幼兒園提供合理調整參考指引》改寫；為保留判斷空間，情境中未先揭露原案例的受理窗口與最終做法。請勿在回應中填入真實學生的可識別資訊。'));
+ const status=E('p','status');const save=button('儲存我的案例判斷',()=>{
+   const x=getCaseDraft();
+   if(!LEAD_UNITS.includes(x.leadUnit)){status.textContent='請先選擇主責業務單位。';status.classList.add('error');return}
+   if(x.leadUnit==='其他'&&!x.leadOther.trim()){status.textContent='選擇「其他」時，請輸入單位名稱。';status.classList.add('error');return}
+   if(!x.measures.trim()){status.textContent='請填寫預計討論的具體調整措施。';status.classList.add('error');return}
+   for(const p of PRINCIPLES){
+     const choice=x[p.id+'Choice'];
+     if(!JUDGMENTS.includes(choice)){
+       status.textContent='請選擇「'+p.title+'」的判斷。';status.classList.add('error');return;
+     }
+     if(choice!=='符合'&&!(x[p.id+'Note']||'').trim()){
+       status.textContent='「'+p.title+'」選擇「'+choice+'」時，請填寫理由或需要釐清的資訊。';status.classList.add('error');return;
+     }
+   }
+   if(!x.dispute.trim()){status.textContent='請填寫爭議處理的想法。';status.classList.add('error');return}
+   const payload={caseId:STATE.caseId,...x,discussionCase:STATE.discussionCase.trim()};write('saveCase',payload,save,status,()=>render());
+ });
+ root.append(actions(save,button('看大家如何處理',()=>setView(3,'results'),'action secondary')),status);
+ const saved=!!STATE.mine&&(STATE.mine.cases||[]).some(x=>x.caseId===STATE.caseId);
+ if(saved){const det=E('details','reference');append(det,E('summary','', '展開：參考指引中的實際處理方式'),paragraph(c.guide));root.append(det)}
+}
+function renderAsk(root){
+ append(root,E('h3','', '你對合理調整還有哪些疑問？'),paragraph('可以提出校園中遇到的常見問題；其他教師可以在下方開放回覆。','intro'));
+ const ta=field('','例如：如果家長要求的調整措施與學校評估不同，應該如何溝通？',450,()=>{});root.append(ta);
+ root.append(note('問題會顯示你的公開名稱。請以去識別化方式描述，不要輸入特定學生的姓名或健康資訊。'));
+ const stat=E('p','status');const save=button('發布問題',()=>write('ask',{content:ta.value.trim()},save,stat,()=>{ta.value='';loadResults()}));
+ root.append(actions(save,button('重新整理討論',loadResults,'action secondary')),stat)
+}
+function resultStatus(root,msg,cls){const el=E('p','status '+(cls||''),msg);root.append(el);return el}
+async function loadResults(){const n=STATE.section;if(STATE.resultBusy)return;STATE.resultBusy=true;const root=$('resultArea');if(!root)return;
+ try{const res=await api({action:'results',section:n});STATE.results[n]=res;if(STATE.section===n&&(STATE.mode==='results'||n===4)){
+   if(n===4&&root.querySelector('textarea:focus'))return;renderResultContent(root,n);
+ }}catch(e){if(STATE.section===n&&(STATE.mode==='results'||n===4)){root.replaceChildren();resultStatus(root,e.message,'error')}}finally{STATE.resultBusy=false}}
+function publicCard(name,at,tagName){const card=E('article','answer');const head=E('div','answer-head');const left=E('div');append(left,E('span','author',name||'匿名老師'));if(tagName)left.append(E('span','inline-note',tagName));append(head,left,E('span','time',formatTime(at)));card.append(head);return card}
+function formatTime(iso){const d=new Date(iso);return isNaN(d.getTime())?'':new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(d)}
+function renderResultContent(root,n){root.replaceChildren();if(STATE.mode==='form'&&n===4)append(root,E('h3','', '大家提出的問題與回覆'),note('可閱讀提問，也可以在每個問題下方公開回覆。'));
+ else root.append(E('h3','', '全體討論結果'));
+ const res=STATE.results[n];if(!res){root.append(E('p','muted','正在讀取回應……'));return}
+ root.append(actions(button('重新整理',loadResults,'action outline small')));
+ if(n===1)renderIntroResults(root,res);
+ if(n===2)renderProcessResults(root,res);
+ if(n===3)renderCaseResults(root,res);
+ if(n===4)renderQAResults(root,res)
+}
+function renderIntroResults(root,res){
+ const stats=E('div','stats');const total=E('div','stat');append(total,E('small','', '已填答人數'),E('strong','',res.total||0));const top=E('div','stat');const counts=res.counts||[0,0,0,0];const mx=Math.max(...counts);append(top,E('small','', '最多人選擇'),E('strong','',res.total?('合理調整的'+TOPICS[counts.indexOf(mx)]):'尚無回應'));append(stats,total,top);root.append(stats);
+ TOPICS.forEach((t,i)=>{const line=E('div','barrow');const head=E('div','barhead');append(head,E('span','',`合理調整的${t}`),E('span','',`${counts[i]||0} 人（${res.total?Math.round(counts[i]/res.total*100):0}%）`));const track=E('div','track');const fill=E('div','fill');fill.style.background=COLORS[i];fill.style.width=(res.total?counts[i]/res.total*100:0)+'%';track.append(fill);append(line,head,track);root.append(line)});
+ const filters=E('div','pillrow');['全部',...TOPICS].forEach(t=>{const b=button(t==='全部'?'全部回應':'合理調整的'+t,()=>{STATE.filter=t;renderResultContent(root,1)},'pill'+(STATE.filter===t?' active':''));filters.append(b)});root.append(filters);
+ const rows=(res.rows||[]).filter(r=>STATE.filter==='全部'||r.topic===STATE.filter);root.append(note(`顯示 ${rows.length} 筆回答。內容可供全體共同討論。`));if(!rows.length)root.append(E('div','empty','目前尚無回應。'));
+ rows.forEach(r=>{const card=publicCard(r.name,r.at,'合理調整的'+r.topic);card.append(E('div','answer-text',r.content));root.append(card)})
+}
+function renderProcessResults(root,res){
+ const all=res.rows||[],total=all.length;
+ root.append(E('h3','', '大家認為最大的問題在哪個階段？'));
+ STAGES.forEach(s=>{
+  const count=all.filter(r=>r.stage===s.id).length;
+  const line=E('div','barrow'),head=E('div','barhead');append(head,E('span','',`階段 ${s.id}｜${s.title}`),E('span','',`${count} 人（${total?Math.round(100*count/total):0}%）`));
+  const track=E('div','track'),fill=E('div','fill');fill.style.background='#70ae84';fill.style.width=(total?count/total*100:0)+'%';track.append(fill);append(line,head,track);root.append(line)
+ });
+ const filters=E('div','pillrow');STAGES.forEach(s=>filters.append(button('階段 '+s.id+'｜'+s.title,()=>{STATE.stage=s.id;renderResultContent(root,2)},'pill'+(STATE.stage===s.id?' active':''))));root.append(filters);
+ const rows=all.filter(r=>r.stage===STATE.stage);root.append(note('共 '+total+' 位老師作答；其中 '+rows.length+' 位選擇階段 '+STATE.stage+'。'));
+ if(!rows.length)root.append(E('div','empty','尚無老師選擇這個階段。'));
+ rows.forEach(r=>{const card=publicCard(r.name,r.at);const a=E('div','subanswer');append(a,E('div','label','學校可能產生的問題'),E('div','answer-text',r.problem));const b=E('div','subanswer');append(b,E('div','label','需要的資源'),E('div','answer-text',r.resources));append(card,a,b);root.append(card)})
+}
+
+function renderCaseResults(root,res){
+ const filters=E('div','pillrow');CASES.forEach(c=>filters.append(button(c.title.split('｜')[0],()=>{STATE.caseId=c.id;renderResultContent(root,3)},'pill'+(STATE.caseId===c.id?' active':''))));root.append(filters);
+ const c=CASES.find(c=>c.id===STATE.caseId);root.append(paragraph(c.title,'hint'));
+ const rows=(res.rows||[]).filter(r=>r.caseId===STATE.caseId);root.append(note('這個案例共有 '+rows.length+' 筆回答。'));
+ if(rows.length){
+   const unitCounts=new Map();rows.forEach(r=>{const u=r.leadUnit==='其他'?(r.leadOther||'其他'):r.leadUnit;if(u)unitCounts.set(u,(unitCounts.get(u)||0)+1)});
+   const stats=E('div','unit-summary');stats.append(E('h4','', '大家選擇的主責單位'));
+   const counts=[...unitCounts.entries()].sort((a,b)=>b[1]-a[1]);counts.forEach(([u,n])=>stats.append(E('span','unit-pill',u+' '+n+' 人')));root.append(stats);
+ }else root.append(E('div','empty','目前尚無案例判斷。'));
+ rows.forEach(r=>{
+   const card=publicCard(r.name,r.at);
+   const lead=E('div','subanswer');append(lead,E('div','label','主責業務單位'),E('div','answer-text',r.leadUnit==='其他'?'其他：'+(r.leadOther||'未填寫'):r.leadUnit||'未選擇'));
+   const measures=E('div','subanswer');append(measures,E('div','label','建議討論的具體調整措施'),E('div','answer-text',r.measures));append(card,lead,measures);
+   PRINCIPLES.forEach(p=>{
+     const sub=E('div','subanswer');const hd=E('div','principle-result-head');append(hd,E('span','label',p.title),E('span','judgment',r[p.id+'Choice']||'未填寫'));
+     append(sub,hd,E('div','answer-text',r[p.id+'Choice']==='符合'?'無須填寫理由':(r[p.id+'Note']||'未填寫')));card.append(sub)
+   });
+   const dispute=E('div','subanswer');append(dispute,E('div','label','執行時可能出現的爭議或困難'),E('div','answer-text',r.dispute));card.append(dispute);if((r.discussionCase||'').trim()){const extra=E('div','subanswer');append(extra,E('div','label','這位老師提供的討論案例（選填）'),E('div','answer-text',r.discussionCase));card.append(extra)}root.append(card)
+ });
+ const det=E('details','reference');append(det,E('summary','', '展開：參考指引的處理方式'),paragraph(c.guide),note(c.page));root.append(det)
+}
+function renderQAResults(root,res){
+ const qs=res.questions||[],replies=res.replies||[];root.append(note('目前有 '+qs.length+' 個公開問題、'+replies.length+' 則公開回覆。'));
+ if(!qs.length){root.append(E('div','empty','目前還沒有人提問。'));return}
+ qs.forEach((q,i)=>{
+ const thread=E('article','qthread');const head=E('div','answer-head');append(head,E('div','author',`${i+1}. ${q.name}`),E('span','time',formatTime(q.at)));thread.append(head,E('div','qcontent',q.content));
+ const owned=!!STATE.mine&&(STATE.mine.questions||[]).includes(q.questionId);
+ if(owned)thread.append(button('撤回我的問題',()=>withdraw('withdrawQuestion',{questionId:q.questionId}),'danger-link'));
+ const under=replies.filter(r=>r.questionId===q.questionId);
+ under.forEach(r=>{const card=E('div','reply');const header=E('div','answer-head');append(header,E('span','author',r.name),E('span','time',formatTime(r.at)));append(card,header,E('div','answer-text',r.content));
+ if(STATE.mine&&(STATE.mine.replies||[]).includes(r.replyId))card.append(button('撤回回覆',()=>withdraw('withdrawReply',{replyId:r.replyId}),'danger-link'));
+ thread.append(card)});
+ if(STATE.name){const replyBox=E('div','replybox');const replyText=field('','我會如何回應這個問題……',600,()=>{});replyText.setAttribute('aria-label','回覆問題 '+(i+1));const status=E('p','status');const post=button('送出回覆',()=>write('reply',{questionId:q.questionId,content:replyText.value.trim()},post,status,()=>{replyText.value='';loadResults()}),'action secondary small');append(replyBox,replyText,actions(post),status);thread.append(replyBox)}
+ root.append(thread)
+ })
+}
+async function withdraw(action,p){if(!confirm('確定要撤回此內容嗎？撤回後將不再公開顯示。'))return;try{await apiWrite({action,name:STATE.name,...p});showToast('已撤回內容');await refreshMine();await loadResults()}catch(e){showToast(e.message)}}
+function startPolling(){clearInterval(STATE.timer);STATE.timer=setInterval(()=>{if(!document.hidden&&STATE.section<=4&&isOpen(STATE.section)&&(STATE.mode==='results'||STATE.section===4))loadResults()},20000)}
+
+/* === v4: 個人工作坊回應彙整與瀏覽器 PDF 輸出 === */
+function taipeiDate(d=new Date()){
+  const parts=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);
+  const get=t=>parts.find(p=>p.type===t)?.value||'';
+  return {iso:`${get('year')}-${get('month')}-${get('day')}`,label:`${get('year')} 年 ${Number(get('month'))} 月 ${Number(get('day'))} 日`};
+}
+function reportLine(root,label,value){
+  const line=E('div','pr-row');line.append(E('span','pr-label',label));line.append(E('div','pr-value'+(!String(value||'').trim()?' pr-empty':''),String(value||'').trim()||'尚未填寫'));root.append(line);return line;
+}
+function reportCard(root,title){const card=E('section','pr-card');card.append(E('h3','',title));root.append(card);return card}
+function makePersonalReport(m){
+  const root=E('article','personal-report');const now=taipeiDate();
+  const cover=E('div','pr-hero');append(cover,E('div','pr-kicker','合理調整 · 種子教師工作坊'),E('h1','', '我的工作坊回應彙整'));
+  const meta=E('div','pr-meta');append(meta,E('span','',`參與者：${m.profile?.name||'匿名老師'}`),E('span','',`彙整日期：${now.label}`));cover.append(meta);root.append(cover);
+  root.append(E('p','pr-note','本文件僅彙整這位參與者在四個區塊已成功儲存的個人回應；尚未開放或未完成的項目會另外標示。除回覆問題的原提問文字外，不包含其他教師的回應，亦不包含未送出的本機草稿。'));
+  root.append(E('h2','', '區塊一｜合理調整宣導重點'));
+  const intro=reportCard(root,'宣導優先主題');
+  reportLine(intro,'我選擇的主題',m.intro?.topic?`合理調整的${m.intro.topic}`:'');
+  reportLine(intro,'我認為應向學校人員宣導的內容',m.intro?.content);
+
+  root.append(E('h2','', '區塊二｜合理調整在學校的運作'));
+  const selectedStage=(m.process||[])[0];
+  if(selectedStage){
+    const stage=STAGES.find(s=>s.id===String(selectedStage.stage));
+    const card=reportCard(root,`我選擇的最大挑戰：階段 ${selectedStage.stage}｜${stage?.title||''}`);
+    reportLine(card,'A. 學校可能產生的問題',selectedStage.problem);
+    reportLine(card,'B. 學校可能需要的資源',selectedStage.resources);
+  }else reportCard(root,'目前最大的挑戰階段').append(E('div','pr-empty',Number(m.openThrough)<2?'講師尚未開放':'尚未填寫'));
+
+  root.append(E('h2','', '區塊三｜合理調整案例推演'));
+  const record=(m.cases||[])[0];
+  if(record){
+    const c=CASES.find(x=>x.id===record.caseId);
+    const card=reportCard(root,c?.title||'我選擇的案例');
+    reportLine(card,'主責業務單位',record.leadUnit==='其他'?`其他：${record.leadOther||''}`:record.leadUnit);
+    reportLine(card,'建議的具體調整措施',record.measures);
+    card.append(E('div','pr-divider'));
+    for(const p of PRINCIPLES){const answer=record[p.id+'Choice']||'';reportLine(card,p.title,answer?(answer==='符合'?'判斷：符合':`判斷：${answer}\n理由：${record[p.id+'Note']||'尚未填寫'}`):'')}
+    card.append(E('div','pr-divider'));
+    reportLine(card,'執行時可能出現的爭議或困難',record.dispute);
+    reportLine(card,'我提供的其他討論案例（選填）',record.discussionCase||'未提供');
+  }else reportCard(root,'案例分析').append(E('div','pr-empty',Number(m.openThrough)<3?'講師尚未開放':'尚未填寫'));
+
+
+  root.append(E('h2','', '區塊四｜合理調整常見問題與回覆'));
+  const qEntries=m.questionEntries||[];
+  const rEntries=m.replyEntries||[];
+  if(!qEntries.length&&!rEntries.length){
+    reportCard(root,'我的提問與回覆').append(E('div','pr-empty',Number(m.openThrough)<4?'講師尚未開放':'尚未發布問題或回覆。'));
+  }else{
+    if(qEntries.length){root.append(E('h3','', `我提出的問題（${qEntries.length} 則）`));qEntries.forEach((q,i)=>{
+      const card=reportCard(root,`問題 ${i+1}`);reportLine(card,'我的提問',q.content);
+    })}
+    if(rEntries.length){root.append(E('h3','', `我的公開回覆（${rEntries.length} 則）`));rEntries.forEach((r,i)=>{
+      const card=reportCard(root,`回覆 ${i+1}`);
+      reportLine(card,'原提問（供辨識討論脈絡）',r.questionText||'原提問已撤回');
+      reportLine(card,'我的回覆',r.content);
+    })}
+  }
+  root.append(E('div','pr-footer','合理調整宣導討論平台 · 個人學習紀錄 · 製作者：國教院黃彥融副研究員\n本文件由參與者自行匯出，僅供個人留存與工作坊學習反思。'));
+  return root;
+}
+function renderSummaryShell(root){
+  append(root,E('h2','', '彙整出我今天的回應'),paragraph('把四個討論區塊中自己已儲存的內容彙整成一份個人紀錄，供工作坊後留存。','intro'));
+  root.append(E('div','summary-intro','請先確認每個區塊的填答都已按下「儲存」或「發布」。本功能只整理你的個人回答，未送出的草稿不會收錄；未完成的區塊仍可輸出，並標示尚未填寫。'));
+  const bar=E('div','summary-controls');const reload=button('重新讀取我的回應',loadPersonalSummary,'action outline small');const print=button('列印／另存為 PDF',printPersonalSummary,'action');print.disabled=true;print.id='printPersonalPdf';append(bar,reload,print);root.append(bar);
+  const status=E('p','status','正在從 Google Sheets 讀取最新的個人回應……');status.id='summaryStatus';root.append(status);
+  const preview=E('div');preview.id='summaryPreview';root.append(preview);
+}
+async function loadPersonalSummary(){
+  if(STATE.section!==5)return;
+  const status=$('summaryStatus'),preview=$('summaryPreview'),btn=$('printPersonalPdf');
+  if(!STATE.name){status.textContent='請先輸入姓名或暱稱，進入自己的進度。';btn.disabled=true;return}
+  const activeCode=STATE.name;
+  btn.disabled=true;status.classList.remove('error');status.textContent='正在讀取已儲存的個人回應……';
+  try{
+    const m=await api({action:'mine',name:activeCode});
+    if(STATE.section!==5||STATE.name!==activeCode)return;
+    STATE.mine=m;STATE.profile=m.profile;STATE.personalReport=m;STATE.openThrough=Number(m.openThrough)||STATE.openThrough;renderNav();
+    preview.replaceChildren(makePersonalReport(m));
+    const p=(m.process||[]).length,c=(m.cases||[]).length,q=(m.questionEntries||[]).length,r=(m.replyEntries||[]).length;
+    status.textContent=`已更新：宣導重點 ${m.intro?'1':'0'}／1、挑戰階段 ${p}／1、案例 ${c}／1、問題 ${q} 則、回覆 ${r} 則。`;
+    btn.disabled=false;
+  }catch(err){if(STATE.section!==5||STATE.name!==activeCode)return;status.textContent='讀取失敗：'+err.message;status.classList.add('error');preview.replaceChildren();btn.disabled=true}
+}
+function printPersonalSummary(){
+  if(STATE.section!==5||!STATE.name||!STATE.personalReport){showToast('請先讀取自己的回應。');return}
+  const target=$('printSheet');target.replaceChildren(makePersonalReport(STATE.personalReport));
+  const old=document.title;const date=taipeiDate().iso;
+  const safeName=(STATE.personalReport.profile?.name||'匿名老師').replace(/[\\/:*?"<>|\r\n]/g,'_').slice(0,26);
+  document.title=`合理調整工作坊_${safeName}_${date}`;
+  // Before starting the dialog, register the event; browsers may fire it before print() returns.
+  const restore=()=>{document.title=old;window.removeEventListener('afterprint',restore)};
+  window.addEventListener('afterprint',restore,{once:true});
+  window.print();
+}
+
+$('exportMyPdf').onclick=()=>{if(!STATE.name){showToast('請先輸入姓名或暱稱');return}location.hash='summary'};
+$('switchUser').onclick=()=>{if(!confirm('確定要切換稱呼嗎？同一位老師日後只要輸入原稱呼即可繼續。'))return;storageClear();STATE.name='';STATE.profile=null;STATE.mine=null;STATE.personalReport=null;STATE.mode='form';location.hash='s1';renderWelcome()};
+window.addEventListener('hashchange',navFromHash);
+
+async function checkOpenThrough(){
+ try{
+  const res=await api({action:'settings'});const next=Number(res.openThrough)||1;
+  if(next!==STATE.openThrough){
+   const prev=STATE.openThrough;STATE.openThrough=next;
+   if(STATE.section!==6){renderNav();if(STATE.section>next&&STATE.section<=4)render()}
+   if(next>prev)showToast('講師已開放區塊 '+next+'，可以繼續討論了！');
+   else showToast('講師已調整區塊開放狀態。');
+  }
+ }catch(_){}
+}
+function renderAdmin(root){
+ root.append(E('h2','', '講師後台｜工作坊進度控制'));
+ root.append(paragraph('按活動進行順序，統一開放四個討論區塊。已經開放的先前區塊仍可返回修改；控制權限在 Google Apps Script 後台檢查。','intro'));
+ if(!STATE.adminPassword){
+   const label=E('label','field-label','講師密碼');label.htmlFor='adminPassword';
+   const input=E('input');input.type='password';input.id='adminPassword';input.placeholder='輸入在 Apps Script 指令碼屬性設定的密碼';input.autocomplete='current-password';
+   const status=E('p','status');const login=button('進入講師後台',async()=>{
+     if(!input.value.trim()){status.textContent='請輸入講師密碼。';status.classList.add('error');return}
+     login.disabled=true;status.textContent='正在驗證……';status.classList.remove('error');
+     try{const res=await apiWrite({action:'adminStatus',password:input.value});STATE.adminPassword=input.value;STATE.adminSnapshot=res.data;STATE.openThrough=Number(res.data?.openThrough)||STATE.openThrough;renderNav();renderAdminFresh()}
+     catch(e){status.textContent=e.message;status.classList.add('error')}
+     finally{login.disabled=false}
+   });
+   input.addEventListener('keydown',e=>{if(e.key==='Enter')login.click()});
+   append(root,label,input,actions(login),status,note('密碼僅送往你自己的 Apps Script，並不寫入 GitHub 程式碼。使用完請按登出。'));return;
+ }
+ const data=STATE.adminSnapshot;
+ if(!data){root.append(note('正在讀取後台資料……'));return}
+ root.append(E('p','admin-status',`目前已開放區塊 1～${data.openThrough}（共 4 區）`));
+ const grid=E('div','admin-grid');BLOCKS.forEach((b,i)=>{
+  const n=i+1,card=E('div','admin-card'+(n===data.openThrough?' current':''));append(card,E('div','admin-number',String(n).padStart(2,'0')),E('strong','',b[0]),E('div','',n<=data.openThrough?'已開放':'等待開放'),E('div','note',`${(data.counts||[])[i]||0} 位／筆已提交`));grid.append(card)
+ });root.append(grid);
+ root.append(E('p','note',`目前共 ${data.totalPeople||0} 位參與者、${data.replies||0} 則公開回覆。開放下一區後，全體教師重新整理或等待網頁自動更新即可進入。`));
+ const msg=E('p','status'),bar=E('div','actions');
+ if(data.openThrough<4){const next=data.openThrough+1;const go=button(`開放區塊 ${next}｜${BLOCKS[next-1][0]}`,()=>adminMove('adminAdvance',go,msg));bar.append(go)}
+ if(data.openThrough>1){const back=button('暫時關閉最後開放的區塊',()=>{if(confirm('確定暫時關閉區塊 '+data.openThrough+' 嗎？既有回答不會刪除。'))adminMove('adminRewind',back,msg)},'action outline');bar.append(back)}
+ bar.append(button('重新整理統計',()=>adminRefresh(msg),'action secondary'),button('登出後台',()=>{STATE.adminPassword='';STATE.adminSnapshot=null;renderAdminFresh()},'action outline'));
+ append(root,bar,msg);
+ root.append(E('div','name-warning','此後台為「全體統一開放」，不是逐一審核個別教師。若某區塊暫時關閉，已送出的回答會保留，但參與者不能再提交或查看該區塊的公開結果。'));
+}
+function renderAdminFresh(){const root=$('workArea');root.replaceChildren();renderAdmin(root)}
+async function adminRefresh(status){try{const res=await apiWrite({action:'adminStatus',password:STATE.adminPassword});STATE.adminSnapshot=res.data;STATE.openThrough=Number(res.data.openThrough);renderNav();renderAdminFresh()}catch(e){status.textContent=e.message;status.classList.add('error')}}
+async function adminMove(action,btn,status){btn.disabled=true;status.textContent='正在調整開放狀態……';try{const result=await apiWrite({action,password:STATE.adminPassword,expected:STATE.adminSnapshot.openThrough});STATE.adminSnapshot=result.data;STATE.openThrough=Number(result.data.openThrough);renderNav();renderAdminFresh();showToast(result.message)}catch(e){status.textContent=e.message;status.classList.add('error')}finally{btn.disabled=false}}
+(async()=>{
+ startPolling();
+ try{const config=await api({action:'settings'});STATE.openThrough=Number(config.openThrough)||1}catch(_){/* 留待進入頁面提示 */}
+ const remembered=storageGet();const requested=decodeHash();
+ if(requested.section===6){STATE.section=6;render();return}
+ if(remembered){try{await enterWithName(remembered)}catch(_){storageClear();STATE.name='';STATE.profile=null;renderWelcome()}}
+ else renderWelcome();
+ STATE.gateTimer=setInterval(()=>{if(!document.hidden)checkOpenThrough()},12000);
+})();
+
+</script>
+</body>
+</html>
